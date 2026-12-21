@@ -1,0 +1,47 @@
+name: Build Feenty
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      TERMUX_PACKAGE_VARIANT: apt-android-7
+      TERMUX_APK_VERSION_TAG: build-${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Terminal emulator tests
+        run: ./gradlew :terminal-emulator:testDebugUnitTest
+
+      - name: Build APKs
+        run: ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: feenty-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Publish the APKs as a release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" app/build/outputs/apk/debug/*.apk \
+            --target "${{ github.sha }}" \
+            --title "Feenty build ${{ github.run_number }}" \
+            --notes "Most phones need the arm64-v8a APK. Use universal if unsure. Uninstall Termux first (back up its files); both apps use the package name com.termux."

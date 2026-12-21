@@ -10,6 +10,7 @@ import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.media.AudioAttributes;
 import android.media.SoundPool;
+import android.view.View;
 import android.text.TextUtils;
 import android.widget.ListView;
 
@@ -17,6 +18,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.termux.R;
+import com.termux.app.feenty.CyberpunkBackground;
+import com.termux.shared.theme.FeentyPalette;
 import com.termux.shared.interact.ShareUtils;
 import com.termux.shared.termux.shell.command.runner.terminal.TermuxSession;
 import com.termux.shared.termux.interact.TextInputDialogUtils;
@@ -514,7 +517,13 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
         if (!mActivity.isVisible()) return;
         TerminalSession session = mActivity.getCurrentSession();
         if (session != null && session.getEmulator() != null) {
-            mActivity.getWindow().getDecorView().setBackgroundColor(session.getEmulator().mColors.mCurrentColors[TextStyle.COLOR_INDEX_BACKGROUND]);
+            int color = session.getEmulator().mColors.mCurrentColors[TextStyle.COLOR_INDEX_BACKGROUND];
+            View decorView = mActivity.getWindow().getDecorView();
+            // Show the neon backdrop unless a color file or program chose another background color
+            if (color != FeentyPalette.BACKGROUND)
+                decorView.setBackgroundColor(color);
+            else if (!(decorView.getBackground() instanceof CyberpunkBackground))
+                decorView.setBackground(new CyberpunkBackground(mActivity.getResources().getDisplayMetrics().density));
         }
     }
 

@@ -1,0 +1,63 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# fdx: the Feenty package manager.
+# A front end for Termux's "pkg" script, so packages keep coming from the official
+# Termux repositories and mirrors. This file is rewritten each time Feenty starts.
+set -eu
+
+PKG_BACKEND="/data/data/com.termux/files/usr/bin/pkg"
+
+C_PINK=$'\e[38;5;201m'
+C_CYAN=$'\e[38;5;51m'
+C_RED=$'\e[38;5;197m'
+C_OFF=$'\e[0m'
+
+show_help() {
+	cat <<HELP
+${C_PINK}fdx${C_OFF} - Feenty package manager
+
+Usage: fdx [--check-mirror] <command> [arguments]
+
+Commands:
+  ${C_CYAN}install <packages>${C_OFF}    Install packages
+  ${C_CYAN}uninstall <packages>${C_OFF}  Remove packages, keep config files
+  ${C_CYAN}reinstall <packages>${C_OFF}  Reinstall packages
+  ${C_CYAN}update${C_OFF}                Refresh the package lists
+  ${C_CYAN}upgrade${C_OFF}               Upgrade all installed packages
+  ${C_CYAN}search <query>${C_OFF}        Search for a package
+  ${C_CYAN}show <package>${C_OFF}        Show package details
+  ${C_CYAN}files <package>${C_OFF}       List the files of a package
+  ${C_CYAN}list-all${C_OFF}              List all available packages
+  ${C_CYAN}list-installed${C_OFF}        List installed packages
+  ${C_CYAN}clean${C_OFF}                 Empty the download cache
+  ${C_CYAN}autoclean${C_OFF}             Remove outdated cached downloads
+
+  --check-mirror        Test the mirrors again first
+HELP
+}
+
+mirror_flag=()
+if [ "${1-}" = "--check-mirror" ]; then
+	mirror_flag=("--check-mirror")
+	shift
+fi
+
+case "${1-}" in
+	""|h*|-h|--help)
+		show_help
+		exit 0
+		;;
+	# The same command patterns that the backend accepts.
+	f*|sh*|inf*|add|i*|autoc*|cl*|list-a*|list-i*|rei*|se*|un*|rem*|rm|del*|up|upd*|upg*)
+		;;
+	*)
+		echo "${C_RED}[fdx] Error:${C_OFF} unknown command '$1'. Run 'fdx help' for the command list." >&2
+		exit 1
+		;;
+esac
+
+if [ ! -f "$PKG_BACKEND" ]; then
+	echo "${C_RED}[fdx] Error:${C_OFF} package backend is missing. Run: apt update && apt install --reinstall termux-tools" >&2
+	exit 1
+fi
+
+exec "$PKG_BACKEND" ${mirror_flag[@]+"${mirror_flag[@]}"} "$@"

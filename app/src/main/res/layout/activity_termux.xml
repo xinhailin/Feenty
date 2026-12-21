@@ -48,7 +48,22 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="8dp">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.2"
+                        android:shadowColor="#FFFF2BD6"
+                        android:shadowRadius="14"
+                        android:text="FEENTY"
+                        android:textColor="@color/feenty_cyan"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        tools:ignore="HardcodedText" />
                     <ImageButton
                         android:id="@+id/settings_button"
                         android:layout_width="40dp"
@@ -80,6 +95,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:textColor="@color/feenty_cyan"
                         android:text="@string/action_toggle_soft_keyboard" />
 
                     <com.google.android.material.button.MaterialButton
@@ -88,6 +104,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:textColor="@color/feenty_magenta"
                         android:text="@string/action_new_session" />
                 </LinearLayout>
             </LinearLayout>
@@ -99,7 +116,7 @@
             android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="37.5dp"
-            android:background="@color/black"
+            android:background="@drawable/feenty_toolbar"
             android:layout_alignParentBottom="true" />
 
     </RelativeLayout>

@@ -1,0 +1,82 @@
+package com.termux.app.feenty;
+
+import android.content.Context;
+import android.system.Os;
+
+import com.termux.shared.logger.Logger;
+import com.termux.shared.termux.TermuxConstants;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+
+/**
+ * Installs the Feenty additions on top of the Termux bootstrap: the {@code fdx} command, the shell
+ * setup which blocks {@code pkg} in interactive shells, and the welcome banner.
+ */
+public final class FeentySetup {
+
+    private static final String LOG_TAG = "FeentySetup";
+
+    private static final String SHELL_SETUP_PATH = TermuxConstants.TERMUX_ETC_PREFIX_DIR_PATH + "/feenty/shell.sh";
+    private static final String SHELL_SETUP_HOOK = "[ -r " + SHELL_SETUP_PATH + " ] && . " + SHELL_SETUP_PATH;
+
+    private FeentySetup() {}
+
+    /** Safe to call on every app start. Does nothing until the bootstrap has been installed. */
+    public static synchronized void apply(Context context) {
+        File bashrc = new File(TermuxConstants.TERMUX_ETC_PREFIX_DIR_PATH, "bash.bashrc");
+        if (!bashrc.isFile()) return;
+
+        try {
+            // Owned by Feenty, so always refreshed to match the installed app version.
+            copyAsset(context, "feenty/fdx", new File(TermuxConstants.TERMUX_BIN_PREFIX_DIR_PATH, "fdx"), 0700);
+            copyAsset(context, "feenty/shell.sh", new File(SHELL_SETUP_PATH), 0600);
+
+            // bash.bashrc can be replaced by a package upgrade, so the hook is checked each time.
+            String content = new String(readAll(new FileInputStream(bashrc)), StandardCharsets.UTF_8);
+            if (!content.contains(SHELL_SETUP_HOOK)) {
+                try (OutputStream out = new FileOutputStream(bashrc, true)) {
+                    out.write(("\n# Feenty\n" + SHELL_SETUP_HOOK + "\n").getBytes(StandardCharsets.UTF_8));
+                }
+            }
+
+            // Belongs to the user once created.
+            File motd = new File(TermuxConstants.TERMUX_DATA_HOME_DIR_PATH, "motd.sh");
+            if (!motd.exists()) copyAsset(context, "feenty/motd.sh", motd, 0700);
+        } catch (Exception e) {
+            Logger.logStackTraceWithMessage(LOG_TAG, "Failed to apply Feenty setup", e);
+        }
+    }
+
+    private static void copyAsset(Context context, String asset, File target, int mode) throws Exception {
+        File parent = target.getParentFile();
+        if (parent != null && !parent.isDirectory() && !parent.mkdirs())
+            throw new IOException("Failed to create directory " + parent);
+
+        byte[] data = readAll(context.getAssets().open(asset));
+        // Write next to the target and rename, so a running script is never half written.
+        File temp = new File(target.getPath() + ".tmp");
+        try (OutputStream out = new FileOutputStream(temp)) {
+            out.write(data);
+        }
+        Os.chmod(temp.getAbsolutePath(), mode);
+        Os.rename(temp.getAbsolutePath(), target.getAbsolutePath());
+    }
+
+    private static byte[] readAll(InputStream input) throws IOException {
+        try (InputStream in = input) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buffer = new byte[4096];
+            int read;
+            while ((read = in.read(buffer)) != -1) out.write(buffer, 0, read);
+            return out.toByteArray();
+        }
+    }
+
+}

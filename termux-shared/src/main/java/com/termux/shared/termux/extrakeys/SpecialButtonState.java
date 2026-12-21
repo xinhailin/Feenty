@@ -39,7 +39,8 @@ public class SpecialButtonState {
     public void setIsActive(boolean value) {
         isActive = value;
         for (MaterialButton button : buttons) {
-            button.setTextColor(value ? mExtraKeysView.getButtonActiveTextColor() : mExtraKeysView.getButtonTextColor());
+            NeonKeyStyle.apply(button, (String) button.getTag(),
+                value ? NeonKeyStyle.State.ACTIVE : NeonKeyStyle.State.IDLE);
         }
     }
 

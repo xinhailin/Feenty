@@ -6,8 +6,16 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="red_400">#FF0000</color>
-    <color name="red_800">#C4001D</color>
+    <color name="red_400">#FFFF2BD6</color>
+    <color name="red_800">#FF8E1B7C</color>
+
+    <!-- Feenty cyberpunk palette. Keep in sync with FeentyPalette.java. -->
+    <color name="feenty_bg">#FF0A0616</color>
+    <color name="feenty_panel">#FF140B2B</color>
+    <color name="feenty_text">#FFD7F9FF</color>
+    <color name="feenty_cyan">#FF00F0FF</color>
+    <color name="feenty_magenta">#FFFF2BD6</color>
+    <color name="feenty_purple">#FFB388FF</color>
 
     <color name="grey_200">#EEEEEE</color>
     <color name="grey_400">#BDBDBD</color>

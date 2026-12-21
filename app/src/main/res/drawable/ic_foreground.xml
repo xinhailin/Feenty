@@ -4,25 +4,13 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Keep in sync with non-adaptive ic_launcher.xml -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M34,38
-                          h6
-                          l12,16
-                          l-12,16
-                          h-6
-                          l12,-16
-                          "
-        />
-
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M56,66
-                          h18
-                          v4
-                          h-18
-                          "
-        />
-
+    <!-- Feenty: neon prompt inside a hexagon -->
+    <path android:strokeColor="#55FF2BD6" android:strokeWidth="7" android:strokeLineJoin="round"
+        android:pathData="M54,23 L80.8,38.5 L80.8,69.5 L54,85 L27.2,69.5 L27.2,38.5 Z" />
+    <path android:strokeColor="#FFFF2BD6" android:strokeWidth="2.5" android:strokeLineJoin="round"
+        android:pathData="M54,23 L80.8,38.5 L80.8,69.5 L54,85 L27.2,69.5 L27.2,38.5 Z" />
+    <path android:strokeColor="#FF00F0FF" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M39,42 L51,54 L39,66" />
+    <path android:strokeColor="#FFF9F002" android:strokeWidth="5" android:strokeLineCap="round"
+        android:pathData="M56,66 L69,66" />
 </vector>

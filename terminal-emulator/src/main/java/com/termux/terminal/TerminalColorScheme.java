@@ -13,23 +13,23 @@ public final class TerminalColorScheme {
 
     /** http://upload.wikimedia.org/wikipedia/en/1/15/Xterm_256color_chart.svg, but with blue color brighter. */
     private static final int[] DEFAULT_COLORSCHEME = {
-        // 16 original colors. First 8 are dim.
-        0xff000000, // black
-        0xffcd0000, // dim red
-        0xff00cd00, // dim green
-        0xffcdcd00, // dim yellow
-        0xff6495ed, // dim blue
-        0xffcd00cd, // dim magenta
-        0xff00cdcd, // dim cyan
-        0xffe5e5e5, // dim white
+        // 16 original colors, Feenty cyberpunk palette. First 8 are dim.
+        0xff1a1233, // black
+        0xffff3864, // dim red
+        0xff39ff9f, // dim green
+        0xfff9f002, // dim yellow
+        0xff3d8bff, // dim blue
+        0xffff2bd6, // dim magenta
+        0xff00f0ff, // dim cyan
+        0xffd6d3f0, // dim white
         // Second 8 are bright:
-        0xff7f7f7f, // medium grey
-        0xffff0000, // bright red
-        0xff00ff00, // bright green
-        0xffffff00, // bright yellow
-        0xff5c5cff, // light blue
-        0xffff00ff, // bright magenta
-        0xff00ffff, // bright cyan
+        0xff6f6799, // medium grey
+        0xffff6c8f, // bright red
+        0xff7cffc4, // bright green
+        0xfffff766, // bright yellow
+        0xff7ab0ff, // light blue
+        0xffff77e6, // bright magenta
+        0xff7df9ff, // bright cyan
         0xffffffff, // bright white
 
         // 216 color cube, six shades of each color:
@@ -57,7 +57,7 @@ public final class TerminalColorScheme {
         0xff808080, 0xff8a8a8a, 0xff949494, 0xff9e9e9e, 0xffa8a8a8, 0xffb2b2b2, 0xffbcbcbc, 0xffc6c6c6, 0xffd0d0d0, 0xffdadada, 0xffe4e4e4, 0xffeeeeee,
 
         // COLOR_INDEX_DEFAULT_FOREGROUND, COLOR_INDEX_DEFAULT_BACKGROUND and COLOR_INDEX_DEFAULT_CURSOR:
-        0xffffffff, 0xff000000, 0xffffffff};
+        0xffd7f9ff, 0xff0a0616, 0xffff2bd6};
 
     public final int[] mDefaultColors = new int[TextStyle.NUM_INDEXED_COLORS];
 
@@ -101,7 +101,7 @@ public final class TerminalColorScheme {
             mDefaultColors[colorIndex] = colorValue;
         }
 
-        if (!cursorPropExists)
+        if (!cursorPropExists && props.containsKey("background"))
             setCursorColorForBackground();
     }
 
