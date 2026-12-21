@@ -17,7 +17,8 @@ A cyberpunk-styled Android terminal built on [Termux](https://github.com/termux/
 Download an APK from [Releases](https://github.com/xinhailin/Feenty/releases). Most phones need `arm64-v8a`; use `universal` if unsure.
 
 **Uninstall Termux first.** Feenty must keep the package name `com.termux`, because Termux packages are
-compiled for that path. Uninstalling deletes Termux's files, so back them up first (`termux-backup`).
+compiled for that path. Uninstalling deletes Termux's files. To keep your home folder, run
+`termux-setup-storage`, then `tar -czf /sdcard/termux-home.tar.gz -C $HOME .` (`termux-backup` alone does not include it).
 Termux add-ons (Termux:API, Termux:Boot and others) do not work with Feenty, because they are signed with another key.
 
 ## Notes
