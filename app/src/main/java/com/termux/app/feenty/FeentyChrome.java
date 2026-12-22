@@ -2,7 +2,12 @@ package com.termux.app.feenty;
 
 import android.content.res.ColorStateList;
 import android.content.res.Resources;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -14,6 +19,9 @@ import android.view.View;
 import android.view.Window;
 import android.widget.ImageButton;
 import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.termux.R;
 import com.termux.app.TermuxActivity;
@@ -34,6 +42,12 @@ public final class FeentyChrome {
         // The sky of the artwork continues behind the status bar
         window.setStatusBarColor(Color.TRANSPARENT);
         window.setNavigationBarColor(style.tray);
+
+        // The strip behind the navigation bar and the spacer under the keys match the key tray
+        View root = activity.findViewById(R.id.activity_termux_root_view);
+        if (root != null) root.setBackground(new BottomStrip(root, style.tray));
+        View spacer = activity.findViewById(R.id.activity_termux_bottom_space_view);
+        if (spacer != null) spacer.setBackgroundColor(style.tray);
 
         View toolbar = activity.findViewById(R.id.terminal_toolbar_view_pager);
         if (toolbar != null) toolbar.setBackgroundColor(style.tray);
@@ -77,6 +91,36 @@ public final class FeentyChrome {
         field.setStroke(Math.round(dp(1)), style.line);
         input.setBackground(new InsetDrawable(field, Math.round(dp(3))));
         input.setPadding(Math.round(dp(13)), 0, Math.round(dp(13)), 0);
+    }
+
+    /** Paints the bottom padding of a view, leaving the rest clear. */
+    private static final class BottomStrip extends Drawable {
+
+        private final View mView;
+        private final Paint mPaint = new Paint();
+
+        BottomStrip(View view, int color) {
+            mView = view;
+            mPaint.setColor(color);
+        }
+
+        @Override
+        public void draw(@NonNull Canvas canvas) {
+            Rect bounds = getBounds();
+            canvas.drawRect(bounds.left, bounds.bottom - mView.getPaddingBottom(), bounds.right, bounds.bottom, mPaint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {}
+
+        @Override
+        public void setColorFilter(@Nullable ColorFilter colorFilter) {}
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
+
     }
 
     private static GradientDrawable rounded(int color) {
