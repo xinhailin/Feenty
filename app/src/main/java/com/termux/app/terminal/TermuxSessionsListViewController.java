@@ -71,6 +71,7 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
 
         String numberPart = (position + 1) + "   ";
         String sessionNamePart = (TextUtils.isEmpty(name) ? "" : name);
+        if (sessionNamePart.isEmpty() && TextUtils.isEmpty(sessionTitle)) sessionNamePart = "Session";
         String sessionTitlePart = (TextUtils.isEmpty(sessionTitle) ? "" : ((sessionNamePart.isEmpty() ? "" : "\n") + sessionTitle));
 
         String fullSessionTitle = numberPart + sessionNamePart + sessionTitlePart;
