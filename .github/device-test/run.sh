@@ -7,7 +7,9 @@ mkdir -p "$OUT/addons"
 failed=0
 
 result() { # result <name> <exit code>
-	if [ "$2" -eq 0 ]; then echo "PASS  $1"; else echo "FAIL  $1"; failed=1; fi | tee -a "$OUT/summary.txt"
+	local word=PASS
+	[ "$2" -eq 0 ] || { word=FAIL; failed=1; }
+	echo "$word  $1" | tee -a "$OUT/summary.txt"
 }
 in_app() { adb shell run-as com.termux "$@"; }
 wait_for_file() { # wait_for_file <path relative to app data> <seconds>
