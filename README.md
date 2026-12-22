@@ -2,17 +2,29 @@
 
 A calm, professional Android terminal built on [Termux](https://github.com/termux/termux-app).
 
-| Terminal | Locked CTRL | Sessions | Installing a package |
+| Dusk | Contour | Silk | `fdx visual` |
 |:---:|:---:|:---:|:---:|
-| ![Terminal](docs/home.png) | ![Locked CTRL key](docs/ctrl.png) | ![Session drawer](docs/drawer.png) | ![pkg install](docs/pkg.png) |
+| ![Dusk style](docs/dusk.png) | ![Contour style](docs/contour.png) | ![Silk style](docs/silk.png) | ![Style menu](docs/visual.png) |
 
 *Screenshots from the Android 11 emulator test.*
 
 ## What is different from Termux
 
-- Slate and brass color theme, JetBrains Mono, keycap style extra keys, new drawer and icon.
+- Three styles, each with its own artwork, colors and extra keys. JetBrains Mono, a new drawer and icon.
 - `pkg` works as in Termux. `fdx` is another name for the same command.
 - Packages come from the official Termux repositories.
+
+## Change the style
+
+Type `fdx visual` and pick a number, or name the style directly:
+
+| Command | Style |
+|---|---|
+| `fdx visual dusk` | Sunset over mountain ridges (default) |
+| `fdx visual contour` | Fine map lines |
+| `fdx visual silk` | Flowing ribbons of light |
+
+`fdx vsal` works too. The choice is kept after closing the app.
 
 ## Install
 
@@ -38,7 +50,7 @@ The add-ons **from GitHub** work with Feenty. The F-Droid and Google Play builds
 | [Termux:X11](https://github.com/termux/termux-x11/releases/tag/nightly) (use `sharedUid`) | `pkg install x11-repo`, then `pkg install termux-x11-nightly` |
 | [Boot](https://github.com/termux/termux-boot/releases), [Widget](https://github.com/termux/termux-widget/releases), [Float](https://github.com/termux/termux-float/releases), [Styling](https://github.com/termux/termux-styling/releases), [Tasker](https://github.com/termux/termux-tasker/releases) | |
 
-Add-on apps keep their own look. A font or color scheme chosen with Termux:Styling replaces Feenty's.
+Add-on apps keep their own look. A font or color scheme chosen with Termux:Styling replaces Feenty's, and a scheme with another background color hides the artwork.
 
 The emulator test installs all of these next to Feenty, and also exercises Termux:API and Termux:X11.
 
