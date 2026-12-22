@@ -1,0 +1,809 @@
+=== run: pkg upgrade -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+[*] https://mirrors.aliyun.com/termux/termux-main: ok
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 https://mirrors.aliyun.com/termux/termux-main stable InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+63 packages can be upgraded. Run 'apt list --upgradable' to see them.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Calculating upgrade...
+The following NEW packages will be installed:
+  libffi libmagic libtasn1 openssl3 p11-kit
+The following packages will be upgraded:
+  apt attr bash ca-certificates command-not-found coreutils curl dash
+  debianutils dialog dos2unix ed findutils gawk gpgv gzip inetutils less
+  libacl libandroid-selinux libc++ libcap-ng libcurl libevent libgcrypt
+  libgnutls libgpg-error libiconv liblz4 liblzma libmd libmpfr libnghttp2
+  libnghttp3 libngtcp2 libnpth libsmartcols libssh2 libtirpc libunbound
+  libunistring lsof nano ncurses net-tools openssl patch pcre2 procps readline
+  resolv-conf sed tar termux-am termux-exec termux-keyring termux-licenses
+  unzip util-linux xxhash xz-utils zlib zstd
+63 upgraded, 5 newly installed, 0 to remove and 0 not upgraded.
+Need to get 23.7 MB of archives.
+After this operation, 29.2 MB of additional disk space will be used.
+Get:1 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 ca-certificates all 1:2026.12.03 [104 kB]
+Get:2 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 zlib x86_64 1.4 [74.2 kB]
+Get:3 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 openssl3 x86_64 3.6.5 [2162 kB]
+Get:4 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 openssl x86_64 1:4.1.1 [2225 kB]
+Get:5 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 pcre2 x86_64 10.50 [1156 kB]
+Get:6 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libandroid-selinux x86_64 14.0.0.11-2 [63.2 kB]
+Get:7 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libiconv x86_64 1.19.1 [565 kB]
+Get:8 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 coreutils x86_64 9.12-1 [868 kB]
+Get:9 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libevent x86_64 2.1.13 [216 kB]
+Get:10 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libnghttp2 x86_64 1.72.0 [100 kB]
+Get:11 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 resolv-conf all 1.3-1 [1012 B]
+Get:12 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libngtcp2 x86_64 1.27.0 [197 kB]
+Get:13 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libunbound x86_64 1.26.3-1 [425 kB]
+Get:14 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libcurl x86_64 8.24.0-1 [1101 kB]
+Get:15 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 curl x86_64 8.24.0-1 [256 kB]
+Get:16 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libnghttp3 x86_64 1.20.0 [77.0 kB]
+Get:17 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libssh2 x86_64 1.11.1-3 [223 kB]
+Get:18 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 liblzma x86_64 5.8.5 [203 kB]
+Get:19 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 xz-utils x86_64 5.8.5 [72.4 kB]
+Get:20 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 zstd x86_64 1.6.0 [393 kB]
+Get:21 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libc++ x86_64 30 [368 kB]
+Get:22 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 findutils x86_64 4.11.0 [271 kB]
+Get:23 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libgpg-error x86_64 1.61 [124 kB]
+Get:24 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libgcrypt x86_64 1.12.5 [491 kB]
+Get:25 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libnpth x86_64 1.8 [11.3 kB]
+Get:26 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 gpgv x86_64 2.5.25 [215 kB]
+Get:27 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libtasn1 x86_64 4.21.0 [104 kB]
+Get:28 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libffi x86_64 3.8.3 [41.6 kB]
+Get:29 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 p11-kit x86_64 0.26.6 [584 kB]
+Get:30 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libunistring x86_64 1.5 [583 kB]
+Get:31 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libgnutls x86_64 3.8.14 [844 kB]
+Get:32 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 liblz4 x86_64 1.11.1 [108 kB]
+Get:33 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 sed x86_64 4.10 [130 kB]
+Get:34 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 termux-keyring all 3.15 [47.7 kB]
+Get:35 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 termux-licenses all 2.2 [52.3 kB]
+Get:36 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 xxhash x86_64 0.8.4 [82.3 kB]
+Get:37 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 apt x86_64 2.8.4 [1180 kB]
+Get:38 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 ncurses x86_64 6.6.20260307+really6.5.20250830 [570 kB]
+Get:39 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 readline x86_64 8.3.6 [302 kB]
+Get:40 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 bash x86_64 5.3.20 [990 kB]
+Get:41 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 dash x86_64 0.5.13.6 [73.6 kB]
+Get:42 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libmpfr x86_64 4.2.2 [301 kB]
+Get:43 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 gawk x86_64 5.4.2 [952 kB]
+Get:44 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 gzip x86_64 1.15 [81.4 kB]
+Get:45 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 less x86_64 710 [150 kB]
+Get:46 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 procps x86_64 4.0.7-2 [233 kB]
+Get:47 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 attr x86_64 2.6.0 [56.9 kB]
+Get:48 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libacl x86_64 2.4.0 [126 kB]
+Get:49 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 tar x86_64 1.35-3 [360 kB]
+Get:50 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 termux-exec x86_64 1:2.5.0-1 [330 kB]
+Get:51 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libsmartcols x86_64 2.42.4 [111 kB]
+Get:52 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libcap-ng x86_64 2:1.0 [63.8 kB]
+Get:53 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 util-linux x86_64 2.42.4 [822 kB]
+Get:54 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 dialog x86_64 1.3-20260721-0 [109 kB]
+Get:55 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libmd x86_64 1.3.0 [51.3 kB]
+Get:56 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 termux-am all 0.8.1 [576 kB]
+Get:57 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 command-not-found x86_64 3.5.0-24 [118 kB]
+Get:58 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 debianutils x86_64 5.25 [17.6 kB]
+Get:59 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 dos2unix x86_64 7.5.8 [68.3 kB]
+Get:60 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 ed x86_64 1.22.6 [44.5 kB]
+Get:61 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 inetutils x86_64 2.8-1 [251 kB]
+Get:62 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libmagic x86_64 5.48-3 [401 kB]
+Get:63 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libtirpc x86_64 1.3.8 [127 kB]
+Get:64 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 lsof x86_64 4.99.7 [131 kB]
+Get:65 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 nano x86_64 9.4 [256 kB]
+Get:66 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 net-tools x86_64 2.10.0-2 [120 kB]
+Get:67 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 patch x86_64 2.8.1 [78.9 kB]
+Get:68 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 unzip x86_64 6.0-11 [117 kB]
+Fetched 23.7 MB in 42s (568 kB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4654 files and directories currently installed.)
+Preparing to unpack .../ca-certificates_1%3a2026.12.03_all.deb ...
+Unpacking ca-certificates (1:2026.12.03) over (1:2025.12.02) ...
+Setting up ca-certificates (1:2026.12.03) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4654 files and directories currently installed.)
+Preparing to unpack .../archives/zlib_1.4_x86%5f64.deb ...
+Unpacking zlib (1.4) over (1.3.1-1) ...
+Setting up zlib (1.4) ...
+Selecting previously unselected package openssl3.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4654 files and directories currently installed.)
+Preparing to unpack .../openssl3_3.6.5_x86%5f64.deb ...
+Unpacking openssl3 (3.6.5) ...
+Replacing files in old package openssl (1:3.6.1) ...
+Setting up openssl3 (3.6.5) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4817 files and directories currently installed.)
+Preparing to unpack .../openssl_1%3a4.1.1_x86%5f64.deb ...
+Unpacking openssl (1:4.1.1) over (1:3.6.1) ...
+Setting up openssl (1:4.1.1) ...
+
+Configuration file '/data/data/com.termux/files/usr/etc/tls/openssl.cnf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+ ==> Keeping old config file as default.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4821 files and directories currently installed.)
+Preparing to unpack .../pcre2_10.50_x86%5f64.deb ...
+Unpacking pcre2 (10.50) over (10.47) ...
+Setting up pcre2 (10.50) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4850 files and directories currently installed.)
+Preparing to unpack .../libandroid-selinux_14.0.0.11-2_x86%5f64.deb ...
+Unpacking libandroid-selinux (14.0.0.11-2) over (14.0.0.11-1) ...
+Setting up libandroid-selinux (14.0.0.11-2) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4850 files and directories currently installed.)
+Preparing to unpack .../libiconv_1.19.1_x86%5f64.deb ...
+Unpacking libiconv (1.19.1) over (1.18-1) ...
+Setting up libiconv (1.19.1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4850 files and directories currently installed.)
+Preparing to unpack .../coreutils_9.12-1_x86%5f64.deb ...
+Unpacking coreutils (9.12-1) over (9.9) ...
+Setting up coreutils (9.12-1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4850 files and directories currently installed.)
+Preparing to unpack .../libevent_2.1.13_x86%5f64.deb ...
+Unpacking libevent (2.1.13) over (2.1.12-3) ...
+Setting up libevent (2.1.13) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4850 files and directories currently installed.)
+Preparing to unpack .../libnghttp2_1.72.0_x86%5f64.deb ...
+Unpacking libnghttp2 (1.72.0) over (1.68.0-1) ...
+Setting up libnghttp2 (1.72.0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4850 files and directories currently installed.)
+Preparing to unpack .../resolv-conf_1.3-1_all.deb ...
+Unpacking resolv-conf (1.3-1) over (1.3) ...
+Setting up resolv-conf (1.3-1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4850 files and directories currently installed.)
+Preparing to unpack .../libcurl_8.24.0-1_x86%5f64.deb ...
+Unpacking libcurl (8.24.0-1) over (8.18.0-1) ...
+Preparing to unpack .../libunbound_1.26.3-1_x86%5f64.deb ...
+Unpacking libunbound (1.26.3-1) over (1.24.2-1) ...
+Preparing to unpack .../libngtcp2_1.27.0_x86%5f64.deb ...
+Unpacking libngtcp2 (1.27.0) over (1.20.0) ...
+Setting up libngtcp2 (1.27.0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4857 files and directories currently installed.)
+Preparing to unpack .../curl_8.24.0-1_x86%5f64.deb ...
+Unpacking curl (8.24.0-1) over (8.18.0-1) ...
+Setting up libcurl (8.24.0-1) ...
+Setting up curl (8.24.0-1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4857 files and directories currently installed.)
+Preparing to unpack .../libnghttp3_1.20.0_x86%5f64.deb ...
+Unpacking libnghttp3 (1.20.0) over (1.15.0) ...
+Setting up libnghttp3 (1.20.0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4857 files and directories currently installed.)
+Preparing to unpack .../libssh2_1.11.1-3_x86%5f64.deb ...
+Unpacking libssh2 (1.11.1-3) over (1.11.1-1) ...
+Setting up libssh2 (1.11.1-3) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4857 files and directories currently installed.)
+Preparing to unpack .../liblzma_5.8.5_x86%5f64.deb ...
+Unpacking liblzma (5.8.5) over (5.8.2) ...
+Setting up liblzma (5.8.5) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4857 files and directories currently installed.)
+Preparing to unpack .../xz-utils_5.8.5_x86%5f64.deb ...
+Unpacking xz-utils (5.8.5) over (5.8.2) ...
+Setting up xz-utils (5.8.5) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4857 files and directories currently installed.)
+Preparing to unpack .../zstd_1.6.0_x86%5f64.deb ...
+Unpacking zstd (1.6.0) over (1.5.7-1) ...
+Setting up zstd (1.6.0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4858 files and directories currently installed.)
+Preparing to unpack .../libc++_30_x86%5f64.deb ...
+Unpacking libc++ (30) over (29) ...
+Setting up libc++ (30) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4858 files and directories currently installed.)
+Preparing to unpack .../findutils_4.11.0_x86%5f64.deb ...
+Unpacking findutils (4.11.0) over (4.10.0-1) ...
+Setting up findutils (4.11.0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4858 files and directories currently installed.)
+Preparing to unpack .../libgpg-error_1.61_x86%5f64.deb ...
+Unpacking libgpg-error (1.61) over (1.58) ...
+Setting up libgpg-error (1.61) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4858 files and directories currently installed.)
+Preparing to unpack .../libgcrypt_1.12.5_x86%5f64.deb ...
+Unpacking libgcrypt (1.12.5) over (1.11.2-1) ...
+Setting up libgcrypt (1.12.5) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4858 files and directories currently installed.)
+Preparing to unpack .../libnpth_1.8_x86%5f64.deb ...
+Unpacking libnpth (1.8) over (1.6-3) ...
+Setting up libnpth (1.8) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4858 files and directories currently installed.)
+Preparing to unpack .../gpgv_2.5.25_x86%5f64.deb ...
+Unpacking gpgv (2.5.25) over (2.5.17) ...
+Setting up gpgv (2.5.25) ...
+Selecting previously unselected package libtasn1.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4858 files and directories currently installed.)
+Preparing to unpack .../libtasn1_4.21.0_x86%5f64.deb ...
+Unpacking libtasn1 (4.21.0) ...
+Setting up libtasn1 (4.21.0) ...
+Selecting previously unselected package libffi.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4911 files and directories currently installed.)
+Preparing to unpack .../libffi_3.8.3_x86%5f64.deb ...
+Unpacking libffi (3.8.3) ...
+Setting up libffi (3.8.3) ...
+Selecting previously unselected package p11-kit.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4922 files and directories currently installed.)
+Preparing to unpack .../p11-kit_0.26.6_x86%5f64.deb ...
+Unpacking p11-kit (0.26.6) ...
+Setting up p11-kit (0.26.6) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4956 files and directories currently installed.)
+Preparing to unpack .../libunistring_1.5_x86%5f64.deb ...
+Unpacking libunistring (1.5) over (1.3-1) ...
+Setting up libunistring (1.5) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4956 files and directories currently installed.)
+Preparing to unpack .../libgnutls_3.8.14_x86%5f64.deb ...
+Unpacking libgnutls (3.8.14) over (3.8.11) ...
+Setting up libunbound (1.26.3-1) ...
+Setting up libgnutls (3.8.14) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4957 files and directories currently installed.)
+Preparing to unpack .../liblz4_1.11.1_x86%5f64.deb ...
+Unpacking liblz4 (1.11.1) over (1.10.0-1) ...
+Setting up liblz4 (1.11.1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4957 files and directories currently installed.)
+Preparing to unpack .../archives/sed_4.10_x86%5f64.deb ...
+Unpacking sed (4.10) over (4.9-2) ...
+Setting up sed (4.10) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4957 files and directories currently installed.)
+Preparing to unpack .../termux-keyring_3.15_all.deb ...
+Unpacking termux-keyring (3.15) over (3.13) ...
+Setting up termux-keyring (3.15) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4957 files and directories currently installed.)
+Preparing to unpack .../termux-licenses_2.2_all.deb ...
+Unpacking termux-licenses (2.2) over (2.1) ...
+Setting up termux-licenses (2.2) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4959 files and directories currently installed.)
+Preparing to unpack .../xxhash_0.8.4_x86%5f64.deb ...
+Unpacking xxhash (0.8.4) over (0.8.3-1) ...
+Setting up xxhash (0.8.4) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4959 files and directories currently installed.)
+Preparing to unpack .../apt_2.8.4_x86%5f64.deb ...
+Unpacking apt (2.8.4) over (2.8.1-2) ...
+Setting up apt (2.8.4) ...
+
+Configuration file '/data/data/com.termux/files/usr/etc/apt/sources.list'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+ ==> Keeping old config file as default.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4963 files and directories currently installed.)
+Preparing to unpack .../ncurses_6.6.20260307+really6.5.20250830_x86%5f64.deb ...
+Unpacking ncurses (6.6.20260307+really6.5.20250830) over (6.6.20260124+really6.5.20250830) ...
+Setting up ncurses (6.6.20260307+really6.5.20250830) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4963 files and directories currently installed.)
+Preparing to unpack .../readline_8.3.6_x86%5f64.deb ...
+Unpacking readline (8.3.6) over (8.3.1-2) ...
+Setting up readline (8.3.6) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4963 files and directories currently installed.)
+Preparing to unpack .../bash_5.3.20_x86%5f64.deb ...
+Unpacking bash (5.3.20) over (5.3.9) ...
+Setting up bash (5.3.20) ...
+
+Configuration file '/data/data/com.termux/files/usr/etc/bash.bashrc'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+ ==> Keeping old config file as default.
+
+Configuration file '/data/data/com.termux/files/usr/etc/profile'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+ ==> Keeping old config file as default.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4964 files and directories currently installed.)
+Preparing to unpack .../dash_0.5.13.6_x86%5f64.deb ...
+Unpacking dash (0.5.13.6) over (0.5.12-2) ...
+Setting up dash (0.5.13.6) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4964 files and directories currently installed.)
+Preparing to unpack .../libmpfr_4.2.2_x86%5f64.deb ...
+Unpacking libmpfr (4.2.2) over (4.2.1-1) ...
+Setting up libmpfr (4.2.2) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4964 files and directories currently installed.)
+Preparing to unpack .../gawk_5.4.2_x86%5f64.deb ...
+Unpacking gawk (5.4.2) over (5.3.1-2) ...
+Setting up gawk (5.4.2) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4968 files and directories currently installed.)
+Preparing to unpack .../gzip_1.15_x86%5f64.deb ...
+Unpacking gzip (1.15) over (1.14-1) ...
+Setting up gzip (1.15) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4968 files and directories currently installed.)
+Preparing to unpack .../archives/less_710_x86%5f64.deb ...
+Unpacking less (710) over (692) ...
+Setting up less (710) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4968 files and directories currently installed.)
+Preparing to unpack .../procps_4.0.7-2_x86%5f64.deb ...
+Unpacking procps (4.0.7-2) over (3.3.17-6) ...
+Setting up procps (4.0.7-2) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4968 files and directories currently installed.)
+Preparing to unpack .../attr_2.6.0_x86%5f64.deb ...
+Unpacking attr (2.6.0) over (2.5.2-1) ...
+Setting up attr (2.6.0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4968 files and directories currently installed.)
+Preparing to unpack .../libacl_2.4.0_x86%5f64.deb ...
+Unpacking libacl (2.4.0) over (2.3.2) ...
+Setting up libacl (2.4.0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4972 files and directories currently installed.)
+Preparing to unpack .../tar_1.35-3_x86%5f64.deb ...
+Unpacking tar (1.35-3) over (1.35-2) ...
+Setting up tar (1.35-3) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4972 files and directories currently installed.)
+Preparing to unpack .../termux-exec_1%3a2.5.0-1_x86%5f64.deb ...
+Unpacking termux-exec (1:2.5.0-1) over (1:2.4.0-1) ...
+Setting up termux-exec (1:2.5.0-1) ...
+termux-exec.postinst: Start
+termux-exec.postinst: Setting primary Termux '$LD_PRELOAD' library
+termux-exec.postinst: android_build_version_sdk: '30'
+termux-exec: Setting primary Termux '$LD_PRELOAD' library in 'libtermux-exec-ld-preload.so' to '/data/data/com.termux/files/usr/lib/libtermux-exec-direct-ld-preload.so'
+termux-exec.postinst: End
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4972 files and directories currently installed.)
+Preparing to unpack .../libsmartcols_2.42.4_x86%5f64.deb ...
+Unpacking libsmartcols (2.42.4) over (2.41.2-1) ...
+Setting up libsmartcols (2.42.4) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4972 files and directories currently installed.)
+Preparing to unpack .../libcap-ng_2%3a1.0_x86%5f64.deb ...
+Unpacking libcap-ng (2:1.0) over (2:0.9) ...
+Setting up libcap-ng (2:1.0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4978 files and directories currently installed.)
+Preparing to unpack .../util-linux_2.42.4_x86%5f64.deb ...
+Unpacking util-linux (2.42.4) over (2.41.2-1) ...
+Setting up util-linux (2.42.4) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4977 files and directories currently installed.)
+Preparing to unpack .../dialog_1.3-20260721-0_x86%5f64.deb ...
+Unpacking dialog (1.3-20260721-0) over (1.3-20240307-1) ...
+Setting up dialog (1.3-20260721-0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4977 files and directories currently installed.)
+Preparing to unpack .../libmd_1.3.0_x86%5f64.deb ...
+Unpacking libmd (1.3.0) over (1.1.0-1) ...
+Setting up libmd (1.3.0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5017 files and directories currently installed.)
+Preparing to unpack .../termux-am_0.8.1_all.deb ...
+Unpacking termux-am (0.8.1) over (0.8.0-2) ...
+Setting up termux-am (0.8.1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5017 files and directories currently installed.)
+Preparing to unpack .../00-command-not-found_3.5.0-24_x86%5f64.deb ...
+Unpacking command-not-found (3.5.0-24) over (3.2-16) ...
+Preparing to unpack .../01-debianutils_5.25_x86%5f64.deb ...
+Unpacking debianutils (5.25) over (5.23.2-1) ...
+Preparing to unpack .../02-dos2unix_7.5.8_x86%5f64.deb ...
+Unpacking dos2unix (7.5.8) over (7.5.2-1) ...
+Preparing to unpack .../03-ed_1.22.6_x86%5f64.deb ...
+Unpacking ed (1.22.6) over (1.22.5) ...
+Preparing to unpack .../04-inetutils_2.8-1_x86%5f64.deb ...
+Unpacking inetutils (2.8-1) over (2.6-1) ...
+Selecting previously unselected package libmagic.
+Preparing to unpack .../05-libmagic_5.48-3_x86%5f64.deb ...
+Unpacking libmagic (5.48-3) ...
+Preparing to unpack .../06-libtirpc_1.3.8_x86%5f64.deb ...
+Unpacking libtirpc (1.3.8) over (1.3.7-1) ...
+Preparing to unpack .../07-lsof_4.99.7_x86%5f64.deb ...
+Unpacking lsof (4.99.7) over (4.99.5-2) ...
+Preparing to unpack .../08-nano_9.4_x86%5f64.deb ...
+Unpacking nano (9.4) over (8.7.1) ...
+Preparing to unpack .../09-net-tools_2.10.0-2_x86%5f64.deb ...
+Unpacking net-tools (2.10.0-2) over (2.10.0-1) ...
+Preparing to unpack .../10-patch_2.8.1_x86%5f64.deb ...
+Unpacking patch (2.8.1) over (2.8-1) ...
+Preparing to unpack .../11-unzip_6.0-11_x86%5f64.deb ...
+Unpacking unzip (6.0-11) over (6.0-10) ...
+Setting up libtirpc (1.3.8) ...
+Setting up net-tools (2.10.0-2) ...
+Setting up inetutils (2.8-1) ...
+Setting up unzip (6.0-11) ...
+Setting up libmagic (5.48-3) ...
+Setting up ed (1.22.6) ...
+Setting up command-not-found (3.5.0-24) ...
+Setting up patch (2.8.1) ...
+Setting up lsof (4.99.7) ...
+Setting up nano (9.4) ...
+Setting up debianutils (5.25) ...
+Setting up dos2unix (7.5.8) ...
+=== rc=0 pkg upgrade -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold
+=== run: pkg install -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold termux-api x11-repo
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+[*] https://mirrors.aliyun.com/termux/termux-main: ok
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 https://mirrors.aliyun.com/termux/termux-main stable InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+All packages are up to date.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following NEW packages will be installed:
+  termux-api x11-repo
+0 upgraded, 2 newly installed, 0 to remove and 0 not upgraded.
+Need to get 31.3 kB of archives.
+After this operation, 426 kB of additional disk space will be used.
+Get:1 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 termux-api x86_64 0.60.1 [30.1 kB]
+Get:2 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 x11-repo all 8.4-1 [1204 B]
+Fetched 31.3 kB in 1s (36.2 kB/s)
+Selecting previously unselected package termux-api.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5027 files and directories currently installed.)
+Preparing to unpack .../termux-api_0.60.1_x86%5f64.deb ...
+Unpacking termux-api (0.60.1) ...
+Selecting previously unselected package x11-repo.
+Preparing to unpack .../x11-repo_8.4-1_all.deb ...
+Unpacking x11-repo (8.4-1) ...
+Setting up termux-api (0.60.1) ...
+Setting up x11-repo (8.4-1) ...
+Downloading updated package list ...
+[33m0% [Working][0m            Hit:1 https://mirrors.aliyun.com/termux/termux-main stable InRelease
+[33m0% [Waiting for headers][0m[33m0% [Waiting for headers][0m[33m0% [Waiting for headers][0m                        Get:2 https://packages-cf.termux.dev/apt/termux-x11 x11 InRelease [14.0 kB]
+[33m0% [2 InRelease 3349 B/14.0 kB 24%][0m[33m                                   0% [Working][0m[33m21% [Working][0m[33m21% [Waiting for headers][0m                         Get:3 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 Packages [240 kB]
+[33m21% [3 Packages 0 B/240 kB 0%][0m[33m                              97% [Working][0m[33m97% [3 Packages store 0 B][0m[33m                          100% [Working][0m              Fetched 254 kB in 2s (130 kB/s)
+Reading package lists... 0%Reading package lists... 0%Reading package lists... 2%Reading package lists... 68%Reading package lists... 68%Reading package lists... 99%Reading package lists... 99%Reading package lists... Done
+Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree... Done
+Reading state information... 0% Reading state information... 16%Reading state information... Done
+All packages are up to date.
+=== rc=0 pkg install -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold termux-api x11-repo
+=== run: pkg install -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold termux-x11-nightly xorg-xdpyinfo xorg-xclock
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+[*] https://mirrors.aliyun.com/termux/termux-main: ok
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 https://mirrors.aliyun.com/termux/termux-main stable InRelease
+Hit:2 https://packages-cf.termux.dev/apt/termux-x11 x11 InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+All packages are up to date.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  brotli fontconfig freetype libexpat libice libpng libsm libuuid libx11
+  libxau libxaw libxcb libxcomposite libxdmcp libxext libxft libxi libxinerama
+  libxkbfile libxmu libxpm libxrender libxt libxtst libxxf86dga libxxf86vm
+  ttf-dejavu xkeyboard-config xorg-util-macros xorg-xauth xorgproto
+Suggested packages:
+  xfce4
+The following NEW packages will be installed:
+  brotli fontconfig freetype libexpat libice libpng libsm libuuid libx11
+  libxau libxaw libxcb libxcomposite libxdmcp libxext libxft libxi libxinerama
+  libxkbfile libxmu libxpm libxrender libxt libxtst libxxf86dga libxxf86vm
+  termux-x11-nightly ttf-dejavu xkeyboard-config xorg-util-macros xorg-xauth
+  xorg-xclock xorg-xdpyinfo xorgproto
+0 upgraded, 34 newly installed, 0 to remove and 0 not upgraded.
+Need to get 8809 kB of archives.
+After this operation, 60.0 MB of additional disk space will be used.
+Get:1 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 brotli x86_64 1.2.1 [372 kB]
+Get:2 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libpng x86_64 1.6.59 [199 kB]
+Get:3 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 freetype x86_64 2.15.0 [445 kB]
+Get:4 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libexpat x86_64 2.11.0 [113 kB]
+Get:5 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 ttf-dejavu all 2.37-8 [2468 kB]
+Get:6 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 fontconfig x86_64 2.18.4 [148 kB]
+Get:7 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 libxmu x86_64 1.3.1 [65.5 kB]
+Get:8 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libice x86_64 1.1.2-1 [70.9 kB]
+Get:9 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 libxpm x86_64 3.5.20 [60.2 kB]
+Get:10 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libuuid x86_64 2.42.4 [14.5 kB]
+Get:11 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 libxaw x86_64 1.0.16-1 [300 kB]
+Get:12 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 libxcomposite x86_64 0.4.7 [9308 B]
+Get:13 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 libxinerama x86_64 1.1.6 [7708 B]
+Get:14 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 libxkbfile x86_64 1.2.0 [61.3 kB]
+Get:15 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libsm x86_64 1.2.6-1 [41.9 kB]
+Get:16 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libxau x86_64 1.0.12-2 [9244 B]
+Get:17 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libxdmcp x86_64 1.1.5-2 [24.4 kB]
+Get:18 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libxcb x86_64 1.17.0-1 [908 kB]
+Get:19 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 xorg-util-macros all 1.20.2 [21.9 kB]
+Get:20 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 xorgproto all 2026.1 [250 kB]
+Get:21 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libx11 x86_64 1.8.14 [1930 kB]
+Get:22 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libxext x86_64 1.3.7 [96.9 kB]
+Get:23 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 libxxf86dga x86_64 1.1.7 [14.7 kB]
+Get:24 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 xkeyboard-config all 2.49 [363 kB]
+Get:25 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libxt x86_64 1.3.1-1 [491 kB]
+Get:26 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libxrender x86_64 0.9.13 [24.3 kB]
+Get:27 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libxft x86_64 2.3.9-1 [49.9 kB]
+Get:28 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 termux-x11-nightly x86_64 1.03.01+20261208-1 [9744 B]
+Get:29 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 xorg-xauth x86_64 1.1.5 [20.8 kB]
+Get:30 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libxi x86_64 1.8.4 [142 kB]
+Get:31 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 xorg-xclock x86_64 1.2.1 [24.9 kB]
+Get:32 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libxtst x86_64 1.2.6 [25.5 kB]
+Get:33 https://packages-cf.termux.dev/apt/termux-x11 x11/main x86_64 xorg-xdpyinfo x86_64 1.4.0 [13.7 kB]
+Get:34 https://mirrors.aliyun.com/termux/termux-main stable/main x86_64 libxxf86vm x86_64 1.1.7 [13.0 kB]
+Fetched 8809 kB in 5s (1737 kB/s)
+Selecting previously unselected package brotli.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5095 files and directories currently installed.)
+Preparing to unpack .../00-brotli_1.2.1_x86%5f64.deb ...
+Unpacking brotli (1.2.1) ...
+Selecting previously unselected package libpng.
+Preparing to unpack .../01-libpng_1.6.59_x86%5f64.deb ...
+Unpacking libpng (1.6.59) ...
+Selecting previously unselected package freetype.
+Preparing to unpack .../02-freetype_2.15.0_x86%5f64.deb ...
+Unpacking freetype (2.15.0) ...
+Selecting previously unselected package libexpat.
+Preparing to unpack .../03-libexpat_2.11.0_x86%5f64.deb ...
+Unpacking libexpat (2.11.0) ...
+Selecting previously unselected package ttf-dejavu.
+Preparing to unpack .../04-ttf-dejavu_2.37-8_all.deb ...
+Unpacking ttf-dejavu (2.37-8) ...
+Selecting previously unselected package fontconfig.
+Preparing to unpack .../05-fontconfig_2.18.4_x86%5f64.deb ...
+Unpacking fontconfig (2.18.4) ...
+Selecting previously unselected package libice.
+Preparing to unpack .../06-libice_1.1.2-1_x86%5f64.deb ...
+Unpacking libice (1.1.2-1) ...
+Selecting previously unselected package libuuid.
+Preparing to unpack .../07-libuuid_2.42.4_x86%5f64.deb ...
+Unpacking libuuid (2.42.4) ...
+Selecting previously unselected package libsm.
+Preparing to unpack .../08-libsm_1.2.6-1_x86%5f64.deb ...
+Unpacking libsm (1.2.6-1) ...
+Selecting previously unselected package libxau.
+Preparing to unpack .../09-libxau_1.0.12-2_x86%5f64.deb ...
+Unpacking libxau (1.0.12-2) ...
+Selecting previously unselected package libxdmcp.
+Preparing to unpack .../10-libxdmcp_1.1.5-2_x86%5f64.deb ...
+Unpacking libxdmcp (1.1.5-2) ...
+Selecting previously unselected package libxcb.
+Preparing to unpack .../11-libxcb_1.17.0-1_x86%5f64.deb ...
+Unpacking libxcb (1.17.0-1) ...
+Selecting previously unselected package xorg-util-macros.
+Preparing to unpack .../12-xorg-util-macros_1.20.2_all.deb ...
+Unpacking xorg-util-macros (1.20.2) ...
+Selecting previously unselected package xorgproto.
+Preparing to unpack .../13-xorgproto_2026.1_all.deb ...
+Unpacking xorgproto (2026.1) ...
+Selecting previously unselected package libx11.
+Preparing to unpack .../14-libx11_1.8.14_x86%5f64.deb ...
+Unpacking libx11 (1.8.14) ...
+Selecting previously unselected package libxext.
+Preparing to unpack .../15-libxext_1.3.7_x86%5f64.deb ...
+Unpacking libxext (1.3.7) ...
+Selecting previously unselected package libxt.
+Preparing to unpack .../16-libxt_1.3.1-1_x86%5f64.deb ...
+Unpacking libxt (1.3.1-1) ...
+Selecting previously unselected package libxmu.
+Preparing to unpack .../17-libxmu_1.3.1_x86%5f64.deb ...
+Unpacking libxmu (1.3.1) ...
+Selecting previously unselected package libxpm.
+Preparing to unpack .../18-libxpm_3.5.20_x86%5f64.deb ...
+Unpacking libxpm (3.5.20) ...
+Selecting previously unselected package libxaw.
+Preparing to unpack .../19-libxaw_1.0.16-1_x86%5f64.deb ...
+Unpacking libxaw (1.0.16-1) ...
+Selecting previously unselected package libxcomposite.
+Preparing to unpack .../20-libxcomposite_0.4.7_x86%5f64.deb ...
+Unpacking libxcomposite (0.4.7) ...
+Selecting previously unselected package libxrender.
+Preparing to unpack .../21-libxrender_0.9.13_x86%5f64.deb ...
+Unpacking libxrender (0.9.13) ...
+Selecting previously unselected package libxft.
+Preparing to unpack .../22-libxft_2.3.9-1_x86%5f64.deb ...
+Unpacking libxft (2.3.9-1) ...
+Selecting previously unselected package libxi.
+Preparing to unpack .../23-libxi_1.8.4_x86%5f64.deb ...
+Unpacking libxi (1.8.4) ...
+Selecting previously unselected package libxinerama.
+Preparing to unpack .../24-libxinerama_1.1.6_x86%5f64.deb ...
+Unpacking libxinerama (1.1.6) ...
+Selecting previously unselected package libxkbfile.
+Preparing to unpack .../25-libxkbfile_1.2.0_x86%5f64.deb ...
+Unpacking libxkbfile (1.2.0) ...
+Selecting previously unselected package libxtst.
+Preparing to unpack .../26-libxtst_1.2.6_x86%5f64.deb ...
+Unpacking libxtst (1.2.6) ...
+Selecting previously unselected package libxxf86dga.
+Preparing to unpack .../27-libxxf86dga_1.1.7_x86%5f64.deb ...
+Unpacking libxxf86dga (1.1.7) ...
+Selecting previously unselected package libxxf86vm.
+Preparing to unpack .../28-libxxf86vm_1.1.7_x86%5f64.deb ...
+Unpacking libxxf86vm (1.1.7) ...
+Selecting previously unselected package xkeyboard-config.
+Preparing to unpack .../29-xkeyboard-config_2.49_all.deb ...
+Unpacking xkeyboard-config (2.49) ...
+Selecting previously unselected package termux-x11-nightly.
+Preparing to unpack .../30-termux-x11-nightly_1.03.01+20261208-1_x86%5f64.deb ...
+Unpacking termux-x11-nightly (1.03.01+20261208-1) ...
+Selecting previously unselected package xorg-xauth.
+Preparing to unpack .../31-xorg-xauth_1.1.5_x86%5f64.deb ...
+Unpacking xorg-xauth (1.1.5) ...
+Selecting previously unselected package xorg-xclock.
+Preparing to unpack .../32-xorg-xclock_1.2.1_x86%5f64.deb ...
+Unpacking xorg-xclock (1.2.1) ...
+Selecting previously unselected package xorg-xdpyinfo.
+Preparing to unpack .../33-xorg-xdpyinfo_1.4.0_x86%5f64.deb ...
+Unpacking xorg-xdpyinfo (1.4.0) ...
+Setting up libuuid (2.42.4) ...
+Setting up libpng (1.6.59) ...
+Setting up libxdmcp (1.1.5-2) ...
+Setting up libexpat (2.11.0) ...
+Setting up libice (1.1.2-1) ...
+Setting up xkeyboard-config (2.49) ...
+Setting up ttf-dejavu (2.37-8) ...
+Setting up xorg-util-macros (1.20.2) ...
+Setting up termux-x11-nightly (1.03.01+20261208-1) ...
+Setting up libxau (1.0.12-2) ...
+Setting up xorgproto (2026.1) ...
+Setting up libxcb (1.17.0-1) ...
+Setting up brotli (1.2.1) ...
+Setting up libsm (1.2.6-1) ...
+Setting up libx11 (1.8.14) ...
+Setting up freetype (2.15.0) ...
+Setting up libxext (1.3.7) ...
+Setting up libxkbfile (1.2.0) ...
+Setting up libxxf86vm (1.1.7) ...
+Setting up libxi (1.8.4) ...
+Setting up fontconfig (2.18.4) ...
+Setting up libxt (1.3.1-1) ...
+Setting up libxcomposite (0.4.7) ...
+Setting up libxinerama (1.1.6) ...
+Setting up libxxf86dga (1.1.7) ...
+Setting up libxrender (0.9.13) ...
+Setting up libxpm (3.5.20) ...
+Setting up libxft (2.3.9-1) ...
+Setting up libxtst (1.2.6) ...
+Setting up libxmu (1.3.1) ...
+Setting up libxaw (1.0.16-1) ...
+Setting up xorg-xdpyinfo (1.4.0) ...
+Setting up xorg-xauth (1.1.5) ...
+Setting up xorg-xclock (1.2.1) ...
+=== rc=0 pkg install -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold termux-x11-nightly xorg-xdpyinfo xorg-xclock
+=== run: fdx list-installed
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Listing...
+apt/stable,now 2.8.4 x86_64 [installed]
+attr/stable,now 2.6.0 x86_64 [installed]
+bash/stable,now 5.3.20 x86_64 [installed]
+brotli/stable,now 1.2.1 x86_64 [installed,automatic]
+bzip2/stable,now 1.0.8-8 x86_64 [installed]
+ca-certificates/stable,now 1:2026.12.03 all [installed]
+command-not-found/stable,now 3.5.0-24 x86_64 [installed]
+coreutils/stable,now 9.12-1 x86_64 [installed]
+curl/stable,now 8.24.0-1 x86_64 [installed]
+dash/stable,now 0.5.13.6 x86_64 [installed]
+debianutils/stable,now 5.25 x86_64 [installed]
+dialog/stable,now 1.3-20260721-0 x86_64 [installed]
+diffutils/stable,now 3.12-2 x86_64 [installed]
+dos2unix/stable,now 7.5.8 x86_64 [installed]
+dpkg/stable,now 1.22.6-5 x86_64 [installed]
+ed/stable,now 1.22.6 x86_64 [installed]
+findutils/stable,now 4.11.0 x86_64 [installed]
+fontconfig/stable,now 2.18.4 x86_64 [installed,automatic]
+freetype/stable,now 2.15.0 x86_64 [installed,automatic]
+gawk/stable,now 5.4.2 x86_64 [installed]
+gpgv/stable,now 2.5.25 x86_64 [installed]
+grep/stable,now 3.12-3 x86_64 [installed]
+gzip/stable,now 1.15 x86_64 [installed]
+inetutils/stable,now 2.8-1 x86_64 [installed]
+jq/stable,now 1.8.2 x86_64 [installed]
+less/stable,now 710 x86_64 [installed]
+libacl/stable,now 2.4.0 x86_64 [installed]
+libandroid-glob/stable,now 0.6-3 x86_64 [installed]
+libandroid-posix-semaphore/stable,now 0.1-4 x86_64 [installed]
+libandroid-selinux/stable,now 14.0.0.11-2 x86_64 [installed]
+libandroid-support/stable,now 29-1 x86_64 [installed]
+libassuan/stable,now 3.0.2-1 x86_64 [installed]
+libbz2/stable,now 1.0.8-8 x86_64 [installed]
+libc++/stable,now 30 x86_64 [installed]
+libcap-ng/stable,now 2:1.0 x86_64 [installed]
+libcurl/stable,now 8.24.0-1 x86_64 [installed]
+libevent/stable,now 2.1.13 x86_64 [installed]
+libexpat/stable,now 2.11.0 x86_64 [installed,automatic]
+libffi/stable,now 3.8.3 x86_64 [installed,automatic]
+libgcrypt/stable,now 1.12.5 x86_64 [installed]
+libgmp/stable,now 6.3.0-2 x86_64 [installed]
+libgnutls/stable,now 3.8.14 x86_64 [installed]
+libgpg-error/stable,now 1.61 x86_64 [installed]
+libice/stable,now 1.1.2-1 x86_64 [installed,automatic]
+libiconv/stable,now 1.19.1 x86_64 [installed]
+libidn2/stable,now 2.3.8-1 x86_64 [installed]
+liblz4/stable,now 1.11.1 x86_64 [installed]
+liblzma/stable,now 5.8.5 x86_64 [installed]
+libmagic/stable,now 5.48-3 x86_64 [installed,automatic]
+libmd/stable,now 1.3.0 x86_64 [installed]
+libmpfr/stable,now 4.2.2 x86_64 [installed]
+libnettle/stable,now 4.0+really3.10.2 x86_64 [installed]
+libnghttp2/stable,now 1.72.0 x86_64 [installed]
+libnghttp3/stable,now 1.20.0 x86_64 [installed]
+libngtcp2/stable,now 1.27.0 x86_64 [installed]
+libnpth/stable,now 1.8 x86_64 [installed]
+libpng/stable,now 1.6.59 x86_64 [installed,automatic]
+libsm/stable,now 1.2.6-1 x86_64 [installed,automatic]
+libsmartcols/stable,now 2.42.4 x86_64 [installed]
+libssh2/stable,now 1.11.1-3 x86_64 [installed]
+libtasn1/stable,now 4.21.0 x86_64 [installed,automatic]
+libtirpc/stable,now 1.3.8 x86_64 [installed]
+libunbound/stable,now 1.26.3-1 x86_64 [installed]
+libunistring/stable,now 1.5 x86_64 [installed]
+libuuid/stable,now 2.42.4 x86_64 [installed,automatic]
+libx11/stable,now 1.8.14 x86_64 [installed,automatic]
+libxau/stable,now 1.0.12-2 x86_64 [installed,automatic]
+libxaw/x11,now 1.0.16-1 x86_64 [installed,automatic]
+libxcb/stable,now 1.17.0-1 x86_64 [installed,automatic]
+libxcomposite/x11,now 0.4.7 x86_64 [installed,automatic]
+libxdmcp/stable,now 1.1.5-2 x86_64 [installed,automatic]
+libxext/stable,now 1.3.7 x86_64 [installed,automatic]
+libxft/stable,now 2.3.9-1 x86_64 [installed,automatic]
+libxi/stable,now 1.8.4 x86_64 [installed,automatic]
+libxinerama/x11,now 1.1.6 x86_64 [installed,automatic]
+libxkbfile/x11,now 1.2.0 x86_64 [installed,automatic]
+libxmu/x11,now 1.3.1 x86_64 [installed,automatic]
+libxpm/x11,now 3.5.20 x86_64 [installed,automatic]
+libxrender/stable,now 0.9.13 x86_64 [installed,automatic]
+libxt/stable,now 1.3.1-1 x86_64 [installed,automatic]
+libxtst/stable,now 1.2.6 x86_64 [installed,automatic]
+libxxf86dga/x11,now 1.1.7 x86_64 [installed,automatic]
+libxxf86vm/stable,now 1.1.7 x86_64 [installed,automatic]
+lsof/stable,now 4.99.7 x86_64 [installed]
+nano/stable,now 9.4 x86_64 [installed]
+ncurses/stable,now 6.6.20260307+really6.5.20250830 x86_64 [installed]
+net-tools/stable,now 2.10.0-2 x86_64 [installed]
+oniguruma/stable,now 6.9.10-1 x86_64 [installed,automatic]
+openssl3/stable,now 3.6.5 x86_64 [installed,automatic]
+openssl/stable,now 1:4.1.1 x86_64 [installed]
+p11-kit/stable,now 0.26.6 x86_64 [installed,automatic]
+patch/stable,now 2.8.1 x86_64 [installed]
+pcre2/stable,now 10.50 x86_64 [installed]
+procps/stable,now 4.0.7-2 x86_64 [installed]
+psmisc/stable,now 23.7-1 x86_64 [installed]
+readline/stable,now 8.3.6 x86_64 [installed]
+resolv-conf/stable,now 1.3-1 all [installed]
+sed/stable,now 4.10 x86_64 [installed]
+tar/stable,now 1.35-3 x86_64 [installed]
+termux-am-socket/stable,now 1.5.0-1 x86_64 [installed]
+termux-am/stable,now 0.8.1 all [installed]
+termux-api/stable,now 0.60.1 x86_64 [installed]
+termux-core/stable,now 0.4.0-1 x86_64 [installed]
+termux-exec/stable,now 1:2.5.0-1 x86_64 [installed]
+termux-keyring/stable,now 3.15 all [installed]
+termux-licenses/stable,now 2.2 all [installed]
+termux-tools/stable,now 1.46.0+really1.45.0-1 x86_64 [installed]
+termux-x11-nightly/x11,now 1.03.01+20261208-1 x86_64 [installed]
+tree/stable,now 2.3.2 x86_64 [installed]
+ttf-dejavu/stable,now 2.37-8 all [installed,automatic]
+unzip/stable,now 6.0-11 x86_64 [installed]
+util-linux/stable,now 2.42.4 x86_64 [installed]
+x11-repo/stable,now 8.4-1 all [installed]
+xkeyboard-config/x11,now 2.49 all [installed,automatic]
+xorg-util-macros/stable,now 1.20.2 all [installed,automatic]
+xorg-xauth/x11,now 1.1.5 x86_64 [installed,automatic]
+xorg-xclock/x11,now 1.2.1 x86_64 [installed]
+xorg-xdpyinfo/x11,now 1.4.0 x86_64 [installed]
+xorgproto/stable,now 2026.1 all [installed,automatic]
+xxhash/stable,now 0.8.4 x86_64 [installed]
+xz-utils/stable,now 5.8.5 x86_64 [installed]
+zlib/stable,now 1.4 x86_64 [installed]
+zstd/stable,now 1.6.0 x86_64 [installed]
+=== rc=0 fdx list-installed
+=== run: timeout 60 termux-battery-status
+{
+  "present": true,
+  "technology": "Li-ion",
+  "health": "GOOD",
+  "plugged": "PLUGGED_AC",
+  "status": "CHARGING",
+  "temperature": 25.0,
+  "voltage": 5000,
+  "current": 900000,
+  "current_average": 900000,
+  "percentage": 100,
+  "level": 100,
+  "scale": 100,
+  "charge_counter": 10000
+}
+=== rc=0 timeout 60 termux-battery-status
+=== run: timeout 30 termux-toast Feenty API test
+=== rc=0 timeout 30 termux-toast Feenty API test
+=== run: xdpyinfo
+=== rc=0 xdpyinfo
+name of display:    :1
+version number:    11.0
+vendor string:    The X.Org Foundation
+vendor release number:    12101099
+X.Org version: 21.1.99
+maximum request size:  16777212 bytes
+motion buffer size:  256
+bitmap unit, bit order, padding:    32, LSBFirst, 32
+image byte order:    LSBFirst
+number of supported pixmap formats:    7
+supported pixmap formats:
+    depth 1, bits_per_pixel 1, scanline_pad 32
+ALLDONE

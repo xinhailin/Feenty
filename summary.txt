@@ -1,0 +1,30 @@
+PASS  install Feenty
+PASS  install termux-api-app_v0.54.1+github.debug.apk
+PASS  install termux-boot-app_v0.8.1+github.debug.apk
+PASS  install termux-widget-app_v0.15.0+github.debug.apk
+PASS  install termux-float-app_v0.17.0+github.debug.apk
+PASS  install termux-styling-app_v0.32.1+github.debug.apk
+PASS  install termux-tasker-app_v0.9.0+github.debug.apk
+PASS  install termux-x11-sharedUid-release.apk
+PASS  bootstrap installed
+PASS  typing pkg works
+PASS  typing fdx works
+PASS  pkg upgrade
+PASS  install API and X11 packages
+PASS  Termux:API answers (battery status)
+PASS  Termux:X11 accepts a client
+PASS  prompt hook kept after upgrade
+PASS  find ctrl key
+PASS  new session from the drawer
+PASS  open settings
+PASS  fdx visual menu switches to Contour
+PASS  fdx vsal switches to Silk
+PASS  fdx visual dusk switches back
+PASS  no crashes
+PASS  official Termux set up
+PASS  Feenty installs over official Termux
+PASS  fdx added to existing install
+PASS  files kept
+PASS  previous Feenty set up
+PASS  update over previous Feenty
+PASS  welcome message updated
