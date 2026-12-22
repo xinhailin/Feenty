@@ -412,6 +412,7 @@ public final class ExtraKeysView extends GridLayout {
                 button.setText(buttonInfo.getDisplay());
                 button.setAllCaps(mButtonTextAllCaps);
                 button.setTag(buttonInfo.getKey());
+                KeycapStyle.applyLegend(button, buttonInfo);
                 restoreKeyStyle(button, buttonInfo);
 
                 button.setOnClickListener(view -> {
@@ -422,7 +423,7 @@ public final class ExtraKeysView extends GridLayout {
                 button.setOnTouchListener((view, event) -> {
                     switch (event.getAction()) {
                         case MotionEvent.ACTION_DOWN:
-                            NeonKeyStyle.apply(button, buttonInfo.getKey(), NeonKeyStyle.State.PRESSED);
+                            KeycapStyle.apply(button, buttonInfo.getKey(), KeycapStyle.State.PRESSED);
                             // Start long press scheduled executors which will be stopped in next MotionEvent
                             startScheduledExecutors(view, buttonInfo, button);
                             return true;
@@ -436,7 +437,7 @@ public final class ExtraKeysView extends GridLayout {
                                     showPopup(view, buttonInfo.getPopup());
                                 }
                                 if (mPopupWindow != null && event.getY() > 0) {
-                                    NeonKeyStyle.apply(button, buttonInfo.getKey(), NeonKeyStyle.State.PRESSED);
+                                    KeycapStyle.apply(button, buttonInfo.getKey(), KeycapStyle.State.PRESSED);
                                     dismissPopup();
                                 }
                             }
@@ -490,12 +491,12 @@ public final class ExtraKeysView extends GridLayout {
 
     /** Put a key back to its resting look, which stays lit for a toggled on special key. */
     private void restoreKeyStyle(MaterialButton button, ExtraKeyButton buttonInfo) {
-        NeonKeyStyle.State style = NeonKeyStyle.State.IDLE;
+        KeycapStyle.State style = KeycapStyle.State.IDLE;
         if (isSpecialButton(buttonInfo)) {
             SpecialButtonState state = mSpecialButtons.get(SpecialButton.valueOf(buttonInfo.getKey()));
-            if (state != null && state.isActive) style = NeonKeyStyle.State.ACTIVE;
+            if (state != null && state.isActive) style = KeycapStyle.State.ACTIVE;
         }
-        NeonKeyStyle.apply(button, buttonInfo.getKey(), style);
+        KeycapStyle.apply(button, buttonInfo.getKey(), style);
     }
 
     public void onExtraKeyButtonClick(View view, ExtraKeyButton buttonInfo, MaterialButton button) {
@@ -616,7 +617,8 @@ public final class ExtraKeysView extends GridLayout {
         button.setWidth(width);
         button.setHeight(height);
         button.setTag(extraButton.getKey());
-        NeonKeyStyle.apply(button, extraButton.getKey(), NeonKeyStyle.State.PRESSED);
+        KeycapStyle.applyLegend(button, extraButton);
+        KeycapStyle.apply(button, extraButton.getKey(), KeycapStyle.State.PRESSED);
         mPopupWindow = new PopupWindow(this);
         mPopupWindow.setWidth(LayoutParams.WRAP_CONTENT);
         mPopupWindow.setHeight(LayoutParams.WRAP_CONTENT);

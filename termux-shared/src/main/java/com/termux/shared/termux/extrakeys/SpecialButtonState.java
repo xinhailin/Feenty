@@ -39,8 +39,8 @@ public class SpecialButtonState {
     public void setIsActive(boolean value) {
         isActive = value;
         for (MaterialButton button : buttons) {
-            NeonKeyStyle.apply(button, (String) button.getTag(),
-                value ? NeonKeyStyle.State.ACTIVE : NeonKeyStyle.State.IDLE);
+            KeycapStyle.apply(button, (String) button.getTag(),
+                value ? KeycapStyle.State.ACTIVE : KeycapStyle.State.IDLE);
         }
     }
 

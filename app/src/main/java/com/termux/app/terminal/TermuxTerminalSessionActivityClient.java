@@ -18,7 +18,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.termux.R;
-import com.termux.app.feenty.CyberpunkBackground;
+import com.termux.app.feenty.FeentyBackdrop;
 import com.termux.shared.theme.FeentyPalette;
 import com.termux.shared.interact.ShareUtils;
 import com.termux.shared.termux.shell.command.runner.terminal.TermuxSession;
@@ -506,7 +506,9 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
             }
             updateBackgroundColor();
 
-            final Typeface newTypeface = (fontFile.exists() && fontFile.length() > 0) ? Typeface.createFromFile(fontFile) : Typeface.MONOSPACE;
+            // A font chosen by the user, for example with Termux:Styling, wins over the bundled one
+            final Typeface newTypeface = (fontFile.exists() && fontFile.length() > 0) ? Typeface.createFromFile(fontFile)
+                : Typeface.createFromAsset(mActivity.getAssets(), "feenty/JetBrainsMonoNL-Regular.ttf");
             mActivity.getTerminalView().setTypeface(newTypeface);
         } catch (Exception e) {
             Logger.logStackTraceWithMessage(LOG_TAG, "Error in checkForFontAndColors()", e);
@@ -519,11 +521,11 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
         if (session != null && session.getEmulator() != null) {
             int color = session.getEmulator().mColors.mCurrentColors[TextStyle.COLOR_INDEX_BACKGROUND];
             View decorView = mActivity.getWindow().getDecorView();
-            // Show the neon backdrop unless a color file or program chose another background color
+            // Show the Feenty backdrop unless a color file or program chose another background color
             if (color != FeentyPalette.BACKGROUND)
                 decorView.setBackgroundColor(color);
-            else if (!(decorView.getBackground() instanceof CyberpunkBackground))
-                decorView.setBackground(new CyberpunkBackground(mActivity.getResources().getDisplayMetrics().density));
+            else if (!(decorView.getBackground() instanceof FeentyBackdrop))
+                decorView.setBackground(new FeentyBackdrop());
         }
     }
 

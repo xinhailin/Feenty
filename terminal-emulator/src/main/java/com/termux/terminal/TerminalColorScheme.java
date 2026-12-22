@@ -13,24 +13,24 @@ public final class TerminalColorScheme {
 
     /** http://upload.wikimedia.org/wikipedia/en/1/15/Xterm_256color_chart.svg, but with blue color brighter. */
     private static final int[] DEFAULT_COLORSCHEME = {
-        // 16 original colors, Feenty cyberpunk palette. First 8 are dim.
-        0xff1a1233, // black
-        0xffff3864, // dim red
-        0xff39ff9f, // dim green
-        0xfff9f002, // dim yellow
-        0xff3d8bff, // dim blue
-        0xffff2bd6, // dim magenta
-        0xff00f0ff, // dim cyan
-        0xffd6d3f0, // dim white
+        // 16 original colors, Feenty palette. First 8 are dim.
+        0xff2a303c, // black
+        0xffe07a7f, // dim red
+        0xff93c29a, // dim green
+        0xffd9bc7e, // dim yellow
+        0xff82a7dc, // dim blue
+        0xffb79ad3, // dim magenta
+        0xff7fc1c4, // dim cyan
+        0xffc9cfd9, // dim white
         // Second 8 are bright:
-        0xff6f6799, // medium grey
-        0xffff6c8f, // bright red
-        0xff7cffc4, // bright green
-        0xfffff766, // bright yellow
-        0xff7ab0ff, // light blue
-        0xffff77e6, // bright magenta
-        0xff7df9ff, // bright cyan
-        0xffffffff, // bright white
+        0xff747e93, // medium grey
+        0xfff0959a, // bright red
+        0xffacd6b2, // bright green
+        0xffe9d19a, // bright yellow
+        0xff9dbdec, // light blue
+        0xffcbb2e2, // bright magenta
+        0xff9ad5d8, // bright cyan
+        0xfff4f6f9, // bright white
 
         // 216 color cube, six shades of each color:
         0xff000000, 0xff00005f, 0xff000087, 0xff0000af, 0xff0000d7, 0xff0000ff, 0xff005f00, 0xff005f5f, 0xff005f87, 0xff005faf, 0xff005fd7, 0xff005fff,
@@ -57,7 +57,7 @@ public final class TerminalColorScheme {
         0xff808080, 0xff8a8a8a, 0xff949494, 0xff9e9e9e, 0xffa8a8a8, 0xffb2b2b2, 0xffbcbcbc, 0xffc6c6c6, 0xffd0d0d0, 0xffdadada, 0xffe4e4e4, 0xffeeeeee,
 
         // COLOR_INDEX_DEFAULT_FOREGROUND, COLOR_INDEX_DEFAULT_BACKGROUND and COLOR_INDEX_DEFAULT_CURSOR:
-        0xffd7f9ff, 0xff0a0616, 0xffff2bd6};
+        0xffdce0e8, 0xff161a21, 0xffd6b77c};
 
     public final int[] mDefaultColors = new int[TextStyle.NUM_INDEXED_COLORS];
 

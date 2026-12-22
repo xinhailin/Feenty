@@ -1,17 +1,13 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Feenty welcome banner. This file is yours: edit it, or run "touch ~/.hushlogin" to hide it.
-P=$'\e[38;5;201m'; C=$'\e[38;5;51m'; V=$'\e[38;5;141m'; G=$'\e[38;5;84m'; O=$'\e[0m'
+# Feenty welcome message. This file is yours: edit it, or run "touch ~/.hushlogin" to hide it.
+B=$'\e[1;97m'; D=$'\e[90m'; O=$'\e[0m'
 printf '%s\n' \
 "" \
-"${P} ___ ___ ___ _  _ _______   __${O}" \
-"${P}| __| __| __| \\| |_   _\\ \\ / /${O}" \
-"${V}| _|| _|| _|| .\` | | |  \\ V / ${O}" \
-"${C}|_| |___|___|_|\\_| |_|   |_|  ${O}" \
+"  ${B}Feenty${O}  ${D}terminal for Android${O}" \
 "" \
-"${G}>> CYBER TERMINAL // ONLINE${O}" \
+"  pkg search <name>    ${D}find a package${O}" \
+"  pkg install <name>   ${D}install a package${O}" \
+"  pkg upgrade          ${D}upgrade everything${O}" \
 "" \
-" ${V}Search ${O}  ${C}fdx search <query>${O}" \
-" ${V}Install${O}  ${C}fdx install <package>${O}" \
-" ${V}Upgrade${O}  ${C}fdx upgrade${O}" \
-" ${V}Help   ${O}  ${C}fdx help${O}" \
+"  ${D}fdx works the same way as pkg.${O}" \
 ""

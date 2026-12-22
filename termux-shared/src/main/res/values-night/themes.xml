@@ -14,12 +14,12 @@
         <item name="colorOnPrimary">@color/black</item>
 
         <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/feenty_cyan</item>
-        <item name="colorSecondaryVariant">@color/feenty_purple</item>
+        <item name="colorSecondary">@color/feenty_accent</item>
+        <item name="colorSecondaryVariant">@color/feenty_muted</item>
         <item name="colorOnSecondary">@color/black</item>
 
         <!-- Surfaces. -->
-        <item name="colorSurface">@color/feenty_panel</item>
+        <item name="colorSurface">@color/feenty_surface</item>
         <item name="colorOnSurface">@color/feenty_text</item>
         <item name="android:colorBackground">@color/feenty_bg</item>
         <item name="android:textColorPrimary">@color/feenty_text</item>
@@ -29,7 +29,7 @@
         <item name="colorPrimaryDark" tools:targetApi="l">?attr/colorPrimary</item>
 
         <!-- Text color. -->
-        <item name="android:textColorLink">@color/feenty_cyan</item>
+        <item name="android:textColorLink">@color/feenty_accent</item>
     </style>
 
     <!-- BaseActivity DayNight NoActionBar theme. -->
@@ -53,12 +53,12 @@
         <item name="colorOnPrimary">@color/black</item>
 
         <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/feenty_cyan</item>
-        <item name="colorSecondaryVariant">@color/feenty_purple</item>
+        <item name="colorSecondary">@color/feenty_accent</item>
+        <item name="colorSecondaryVariant">@color/feenty_muted</item>
         <item name="colorOnSecondary">@color/black</item>
 
         <!-- Surface color. -->
-        <item name="colorSurface">@color/feenty_panel</item>
+        <item name="colorSurface">@color/feenty_surface</item>
         <item name="colorOnSurface">@color/feenty_text</item>
 
         <!-- Dialog title panel style. -->

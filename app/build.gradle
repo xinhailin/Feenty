@@ -43,7 +43,8 @@ android {
     defaultConfig {
         minSdkVersion project.properties.minSdkVersion.toInteger()
         targetSdkVersion project.properties.targetSdkVersion.toInteger()
-        versionCode 118
+        // Higher than the official GitHub builds of Termux (1002), so Feenty installs over them
+        versionCode 1100
         versionName "0.118.0"
 
         if (appVersionName) versionName = appVersionName

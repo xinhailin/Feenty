@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+# Installs Feenty and the official Termux add-ons on a running emulator and exercises them.
+set -uo pipefail
+OUT=device-test-out
+mkdir -p "$OUT/addons"
+: > "$OUT/summary.txt"
+failed=0
+
+result() { # result <name> <exit code>
+	if [ "$2" -eq 0 ]; then echo "PASS  $1"; else echo "FAIL  $1"; failed=1; fi | tee -a "$OUT/summary.txt"
+}
+in_app() { adb shell run-as com.termux "$@"; }
+wait_for_file() { # wait_for_file <path relative to app data> <seconds>
+	for ((i = 0; i < $2; i += 5)); do
+		in_app ls "$1" >/dev/null 2>&1 && return 0
+		sleep 5
+	done
+	return 1
+}
+shot() { sleep 2; adb exec-out screencap -p > "$OUT/$1.png"; }
+type_line() {
+	adb shell input text "$(printf '%s' "$1" | sed 's/ /%s/g')"
+	adb shell input keyevent 66
+}
+launch() { adb shell am start -W -n com.termux/.app.TermuxActivity >/dev/null; }
+tap_node() { # tap_node <attribute="value">
+	adb shell uiautomator dump /sdcard/ui.xml >/dev/null && adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null
+	local xy
+	xy=$(python3 - "$OUT/ui.xml" "$1" <<'PY'
+import re, sys
+for node in re.findall(r'<node [^>]*>', open(sys.argv[1]).read()):
+    if ' ' + sys.argv[2] in node:
+        x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node).groups())
+        print((x1 + x2) // 2, (y1 + y2) // 2)
+        break
+PY
+)
+	[ -n "$xy" ] && adb shell input tap $xy
+}
+
+adb shell cmd overlay enable com.android.internal.systemui.navbar.threebutton
+adb shell settings put global hide_error_dialogs 1
+
+APK=$(ls app/build/outputs/apk/debug/*x86_64.apk)
+adb install "$APK"; result "install Feenty" $?
+
+G=https://github.com/termux
+for url in \
+	"$G/termux-api/releases/download/v0.54.1/termux-api-app_v0.54.1+github.debug.apk" \
+	"$G/termux-boot/releases/download/v0.8.1/termux-boot-app_v0.8.1+github.debug.apk" \
+	"$G/termux-widget/releases/download/v0.15.0/termux-widget-app_v0.15.0+github.debug.apk" \
+	"$G/termux-float/releases/download/v0.17.0/termux-float-app_v0.17.0+github.debug.apk" \
+	"$G/termux-styling/releases/download/v0.32.1/termux-styling-app_v0.32.1+github.debug.apk" \
+	"$G/termux-tasker/releases/download/v0.9.0/termux-tasker-app_v0.9.0+github.debug.apk" \
+	"$G/termux-x11/releases/download/nightly/termux-x11-sharedUid-release.apk"; do
+	file="$OUT/addons/${url##*/}"
+	curl -fsSL -o "$file" "$url" && adb install "$file"
+	result "install ${url##*/}" $?
+done
+
+launch
+wait_for_file files/usr/bin/fdx 180; result "bootstrap installed" $?
+sleep 8
+shot 1-welcome
+
+type_line "pkg install -y tree"
+wait_for_file files/usr/bin/tree 420; result "typing pkg works" $?
+sleep 8
+shot 2-pkg
+type_line "clear"
+type_line "fdx install -y jq"
+wait_for_file files/usr/bin/jq 300; result "typing fdx works" $?
+sleep 8
+shot 3-fdx
+
+# Add-on apps are opened once, as a user would, then the Termux side is exercised
+adb shell monkey -p com.termux.api -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 3
+adb shell monkey -p com.termux.x11 -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 3
+launch
+sleep 3
+adb shell "run-as com.termux sh -c 'cat > files/home/t.sh'" < .github/device-test/inside.sh
+type_line "clear"
+type_line "bash t.sh"
+for ((i = 0; i < 900; i += 10)); do
+	in_app cat files/home/result.log 2>/dev/null | grep -q ALLDONE && break
+	sleep 10
+done
+in_app cat files/home/result.log > "$OUT/result.log"
+in_app cat files/home/x11.log > "$OUT/x11.log" 2>/dev/null
+grep -q '=== rc=0 pkg upgrade' "$OUT/result.log"; result "pkg upgrade" $?
+grep -q '=== rc=0 pkg install.*termux-x11-nightly' "$OUT/result.log"; result "install API and X11 packages" $?
+grep -q '"percentage"' "$OUT/result.log"; result "Termux:API answers (battery status)" $?
+grep -q 'name of display' "$OUT/result.log"; result "Termux:X11 accepts a client" $?
+in_app grep -q feenty/shell.sh files/usr/etc/bash.bashrc; result "prompt hook kept after upgrade" $?
+
+adb shell am start -W -n com.termux.x11/.MainActivity >/dev/null
+sleep 8
+shot 4-x11
+
+adb shell am force-stop com.termux
+launch
+sleep 8
+shot 5-home
+tap_node 'text="ctrl"'; result "find ctrl key" $?
+shot 6-ctrl-locked
+tap_node 'text="ctrl"'
+adb shell input swipe 5 1000 900 1000 250
+sleep 1
+shot 7-drawer
+tap_node 'resource-id="com.termux:id/settings_button"'; result "open settings" $?
+shot 8-settings
+
+adb logcat -d > "$OUT/logcat.txt"
+! grep -A8 'FATAL EXCEPTION' "$OUT/logcat.txt" | grep -q 'Process: com.termux'; result "no crashes" $?
+
+# An existing official Termux must be replaceable in place, keeping its files
+for p in com.termux.api com.termux.boot com.termux.widget com.termux.window com.termux.styling com.termux.tasker com.termux.x11 com.termux; do
+	adb uninstall "$p" >/dev/null 2>&1
+done
+curl -fsSL -o "$OUT/addons/termux.apk" "$G/termux-app/releases/download/v0.118.3/termux-app_v0.118.3+github-debug_universal.apk"
+adb install "$OUT/addons/termux.apk" && launch && wait_for_file files/usr/bin/pkg 240
+result "official Termux set up" $?
+in_app sh -c "'echo keep-me > files/home/marker'"
+adb install -r "$APK"; result "Feenty installs over official Termux" $?
+launch
+wait_for_file files/usr/bin/fdx 60; result "fdx added to existing install" $?
+in_app grep -q keep-me files/home/marker; result "files kept" $?
+sleep 5
+shot 9-upgraded
+
+rm -rf "$OUT/addons" "$OUT/ui.xml"
+echo "----- summary"; cat "$OUT/summary.txt"
+echo "----- result.log"; tail -n 150 "$OUT/result.log"
+echo "----- crashes"; grep -A20 'FATAL EXCEPTION' "$OUT/logcat.txt" | head -60
+exit $failed

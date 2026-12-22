@@ -1,16 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:height="108dp"
     android:width="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Feenty: neon prompt inside a hexagon -->
-    <path android:strokeColor="#55FF2BD6" android:strokeWidth="7" android:strokeLineJoin="round"
-        android:pathData="M54,23 L80.8,38.5 L80.8,69.5 L54,85 L27.2,69.5 L27.2,38.5 Z" />
-    <path android:strokeColor="#FFFF2BD6" android:strokeWidth="2.5" android:strokeLineJoin="round"
-        android:pathData="M54,23 L80.8,38.5 L80.8,69.5 L54,85 L27.2,69.5 L27.2,38.5 Z" />
-    <path android:strokeColor="#FF00F0FF" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:pathData="M39,42 L51,54 L39,66" />
-    <path android:strokeColor="#FFF9F002" android:strokeWidth="5" android:strokeLineCap="round"
-        android:pathData="M56,66 L69,66" />
+    <!-- Feenty mark: an F whose middle arm is a terminal cursor -->
+    <path android:fillColor="#FFDCE0E8" android:pathData="M39,34 H70 V42 H47 V74 H39 Z" />
+    <path android:fillColor="#FFD6B77C" android:pathData="M52,50 H66 V58 H52 Z" />
 </vector>

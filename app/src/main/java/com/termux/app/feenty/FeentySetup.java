@@ -14,10 +14,11 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 
 /**
- * Installs the Feenty additions on top of the Termux bootstrap: the {@code fdx} command, the shell
- * setup which blocks {@code pkg} in interactive shells, and the welcome banner.
+ * Installs the Feenty additions on top of the Termux bootstrap: the {@code fdx} command (another name
+ * for {@code pkg}), the shell prompt and the welcome message.
  */
 public final class FeentySetup {
 
@@ -25,6 +26,9 @@ public final class FeentySetup {
 
     private static final String SHELL_SETUP_PATH = TermuxConstants.TERMUX_ETC_PREFIX_DIR_PATH + "/feenty/shell.sh";
     private static final String SHELL_SETUP_HOOK = "[ -r " + SHELL_SETUP_PATH + " ] && . " + SHELL_SETUP_PATH;
+
+    /** SHA-256 of the welcome message shipped by an earlier build, replaced only while unmodified. */
+    private static final String OLD_MOTD_SHA256 = "f3ffd5556c8077fbde7c26e2769ca1ee9add8bd3f7dd77a9cb60960df5c9a5e2";
 
     private FeentySetup() {}
 
@@ -46,12 +50,19 @@ public final class FeentySetup {
                 }
             }
 
-            // Belongs to the user once created.
+            // Belongs to the user once created or edited.
             File motd = new File(TermuxConstants.TERMUX_DATA_HOME_DIR_PATH, "motd.sh");
-            if (!motd.exists()) copyAsset(context, "feenty/motd.sh", motd, 0700);
+            if (!motd.exists() || OLD_MOTD_SHA256.equals(sha256(motd))) copyAsset(context, "feenty/motd.sh", motd, 0700);
         } catch (Exception e) {
             Logger.logStackTraceWithMessage(LOG_TAG, "Failed to apply Feenty setup", e);
         }
+    }
+
+    private static String sha256(File file) throws Exception {
+        byte[] digest = MessageDigest.getInstance("SHA-256").digest(readAll(new FileInputStream(file)));
+        StringBuilder hex = new StringBuilder();
+        for (byte b : digest) hex.append(String.format("%02x", b));
+        return hex.toString();
     }
 
     private static void copyAsset(Context context, String asset, File target, int mode) throws Exception {

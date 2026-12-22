@@ -50,20 +50,18 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
-                    android:padding="8dp">
+                    android:paddingStart="24dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="12dp">
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:fontFamily="monospace"
-                        android:letterSpacing="0.2"
-                        android:shadowColor="#FFFF2BD6"
-                        android:shadowRadius="14"
-                        android:text="FEENTY"
-                        android:textColor="@color/feenty_cyan"
-                        android:textSize="22sp"
-                        android:textStyle="bold"
-                        tools:ignore="HardcodedText" />
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/application_name"
+                        android:textColor="@color/feenty_text"
+                        android:textSize="20sp" />
                     <ImageButton
                         android:id="@+id/settings_button"
                         android:layout_width="40dp"
@@ -95,7 +93,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:textColor="@color/feenty_cyan"
+                        android:textAllCaps="false"
+                        android:letterSpacing="0"
+                        android:textColor="@color/feenty_text"
                         android:text="@string/action_toggle_soft_keyboard" />
 
                     <com.google.android.material.button.MaterialButton
@@ -104,7 +104,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:textColor="@color/feenty_magenta"
+                        android:textAllCaps="false"
+                        android:letterSpacing="0"
+                        android:textColor="@color/feenty_accent"
                         android:text="@string/action_new_session" />
                 </LinearLayout>
             </LinearLayout>
