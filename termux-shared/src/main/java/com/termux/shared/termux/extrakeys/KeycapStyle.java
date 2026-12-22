@@ -32,7 +32,9 @@ final class KeycapStyle {
     static void applyLegend(MaterialButton button, ExtraKeyButton info) {
         boolean isArrow = isArrow(info.getKey());
         // Named keys are lower case like on a keyboard. Custom labels are left as the user wrote them.
-        if (info.getDisplay().equals(info.getKey()) && isNamedKey(info.getKey())) {
+        boolean hasDefaultLegend = info.getDisplay().equals(info.getKey())
+            || ("TAB".equals(info.getKey()) && "\u21B9".equals(info.getDisplay()));
+        if (hasDefaultLegend && isNamedKey(info.getKey())) {
             button.setAllCaps(false);
             button.setText(info.getKey().toLowerCase(java.util.Locale.ROOT));
         }

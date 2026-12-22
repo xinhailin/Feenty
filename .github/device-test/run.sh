@@ -108,11 +108,24 @@ shot 5-home
 tap_node 'text="ctrl"'; result "find ctrl key" $?
 shot 6-ctrl-locked
 tap_node 'text="ctrl"'
-adb shell input swipe 5 1000 900 1000 250
-sleep 1
+open_drawer() {
+	adb shell input swipe 20 1000 900 1000 300
+	sleep 2
+}
+open_drawer
+tap_node 'resource-id="com.termux:id/new_session_button"'; result "new session from the drawer" $?
+sleep 5
+open_drawer
 shot 7-drawer
 tap_node 'resource-id="com.termux:id/settings_button"'; result "open settings" $?
 shot 8-settings
+adb shell input keyevent 4
+sleep 2
+adb shell input keyevent 4
+launch
+sleep 2
+adb shell input swipe 900 2220 150 2220 250
+shot 8b-text-input
 
 adb logcat -d > "$OUT/logcat.txt"
 ! grep -A8 'FATAL EXCEPTION' "$OUT/logcat.txt" | grep -q 'Process: com.termux'; result "no crashes" $?

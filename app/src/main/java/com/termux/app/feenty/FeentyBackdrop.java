@@ -22,7 +22,7 @@ public final class FeentyBackdrop extends Drawable {
     private final Paint mMark = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     public FeentyBackdrop() {
-        mMark.setColor(0x09FFFFFF);
+        mMark.setColor(0x08FFFFFF);
     }
 
     @Override
