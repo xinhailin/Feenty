@@ -15,6 +15,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Installs the Feenty additions on top of the Termux bootstrap: the {@code fdx} command (another name
@@ -27,8 +29,10 @@ public final class FeentySetup {
     private static final String SHELL_SETUP_PATH = TermuxConstants.TERMUX_ETC_PREFIX_DIR_PATH + "/feenty/shell.sh";
     private static final String SHELL_SETUP_HOOK = "[ -r " + SHELL_SETUP_PATH + " ] && . " + SHELL_SETUP_PATH;
 
-    /** SHA-256 of the welcome message shipped by an earlier build, replaced only while unmodified. */
-    private static final String OLD_MOTD_SHA256 = "f3ffd5556c8077fbde7c26e2769ca1ee9add8bd3f7dd77a9cb60960df5c9a5e2";
+    /** SHA-256 of the welcome messages shipped by earlier builds, replaced only while unmodified. */
+    private static final List<String> OLD_MOTD_SHA256 = Arrays.asList(
+        "f3ffd5556c8077fbde7c26e2769ca1ee9add8bd3f7dd77a9cb60960df5c9a5e2",
+        "a563a70e190e3993ad4f7e94d03ddcfcc86fbb9eaf2b3f15cf1ffd4b406c49a0");
 
     private FeentySetup() {}
 
@@ -52,7 +56,7 @@ public final class FeentySetup {
 
             // Belongs to the user once created or edited.
             File motd = new File(TermuxConstants.TERMUX_DATA_HOME_DIR_PATH, "motd.sh");
-            if (!motd.exists() || OLD_MOTD_SHA256.equals(sha256(motd))) copyAsset(context, "feenty/motd.sh", motd, 0700);
+            if (!motd.exists() || OLD_MOTD_SHA256.contains(sha256(motd))) copyAsset(context, "feenty/motd.sh", motd, 0700);
         } catch (Exception e) {
             Logger.logStackTraceWithMessage(LOG_TAG, "Failed to apply Feenty setup", e);
         }

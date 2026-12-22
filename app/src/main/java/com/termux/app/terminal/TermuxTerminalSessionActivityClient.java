@@ -10,7 +10,6 @@ import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.media.AudioAttributes;
 import android.media.SoundPool;
-import android.view.View;
 import android.text.TextUtils;
 import android.widget.ListView;
 
@@ -18,8 +17,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.termux.R;
-import com.termux.app.feenty.FeentyBackdrop;
-import com.termux.shared.theme.FeentyPalette;
+import com.termux.app.feenty.FeentyChrome;
+import com.termux.shared.theme.FeentyStyle;
 import com.termux.shared.interact.ShareUtils;
 import com.termux.shared.termux.shell.command.runner.terminal.TermuxSession;
 import com.termux.shared.termux.interact.TextInputDialogUtils;
@@ -492,17 +491,26 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
             File colorsFile = TermuxConstants.TERMUX_COLOR_PROPERTIES_FILE;
             File fontFile = TermuxConstants.TERMUX_FONT_FILE;
 
-            final Properties props = new Properties();
+            // The style's colors first, then whatever the user put in colors.properties
+            final Properties props = FeentyStyle.reload().terminalColors();
             if (colorsFile.isFile()) {
+                final Properties user = new Properties();
                 try (InputStream in = new FileInputStream(colorsFile)) {
-                    props.load(in);
+                    user.load(in);
                 }
+                // Let the cursor follow a background of the user's choice
+                if (user.containsKey("background")) props.remove("cursor");
+                props.putAll(user);
             }
 
             TerminalColors.COLOR_SCHEME.updateWith(props);
-            TerminalSession session = mActivity.getCurrentSession();
-            if (session != null && session.getEmulator() != null) {
-                session.getEmulator().mColors.reset();
+            // Every session, so that switching styles leaves none in the old colors
+            TermuxService service = mActivity.getTermuxService();
+            if (service != null) {
+                for (TermuxSession termuxSession : service.getTermuxSessions()) {
+                    TerminalSession session = termuxSession.getTerminalSession();
+                    if (session.getEmulator() != null) session.getEmulator().mColors.reset();
+                }
             }
             updateBackgroundColor();
 
@@ -520,12 +528,14 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
         TerminalSession session = mActivity.getCurrentSession();
         if (session != null && session.getEmulator() != null) {
             int color = session.getEmulator().mColors.mCurrentColors[TextStyle.COLOR_INDEX_BACKGROUND];
-            View decorView = mActivity.getWindow().getDecorView();
-            // Show the Feenty backdrop unless a color file or program chose another background color
-            if (color != FeentyPalette.BACKGROUND)
-                decorView.setBackgroundColor(color);
-            else if (!(decorView.getBackground() instanceof FeentyBackdrop))
-                decorView.setBackground(new FeentyBackdrop());
+            // Show the Feenty artwork unless a color file or program chose another background color
+            boolean isStyleColor = false;
+            for (FeentyStyle style : FeentyStyle.values())
+                if (color == style.background) isStyleColor = true;
+            if (isStyleColor)
+                FeentyChrome.apply(mActivity);
+            else
+                mActivity.getWindow().getDecorView().setBackgroundColor(color);
         }
     }
 

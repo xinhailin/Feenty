@@ -16,11 +16,11 @@ import android.widget.ArrayAdapter;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 
 import com.termux.R;
 import com.termux.app.TermuxActivity;
-import com.termux.shared.theme.FeentyPalette;
+import com.termux.app.feenty.FeentyChrome;
+import com.termux.shared.theme.FeentyStyle;
 import com.termux.shared.termux.shell.command.runner.terminal.TermuxSession;
 import com.termux.shared.theme.NightMode;
 import com.termux.shared.theme.ThemeUtils;
@@ -33,7 +33,6 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
     final TermuxActivity mActivity;
 
     final StyleSpan boldSpan = new StyleSpan(Typeface.BOLD);
-    final ForegroundColorSpan detailSpan = new ForegroundColorSpan(FeentyPalette.MUTED);
 
     public TermuxSessionsListViewController(TermuxActivity activity, List<TermuxSession> sessionList) {
         super(activity.getApplicationContext(), R.layout.item_terminal_sessions_list, sessionList);
@@ -61,9 +60,7 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
         boolean shouldEnableDarkTheme = ThemeUtils.shouldEnableDarkTheme(mActivity, NightMode.getAppNightMode().getName());
 
         if (shouldEnableDarkTheme) {
-            sessionTitleView.setBackground(
-                ContextCompat.getDrawable(mActivity, R.drawable.session_background_black_selected)
-            );
+            sessionTitleView.setBackground(FeentyChrome.sessionBackground());
         }
 
         String name = sessionAtRow.mSessionName;
@@ -77,7 +74,7 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
         String fullSessionTitle = numberPart + sessionNamePart + sessionTitlePart;
         SpannableString fullSessionTitleStyled = new SpannableString(fullSessionTitle);
         fullSessionTitleStyled.setSpan(boldSpan, 0, numberPart.length() + sessionNamePart.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        fullSessionTitleStyled.setSpan(detailSpan, numberPart.length() + sessionNamePart.length(), fullSessionTitle.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        fullSessionTitleStyled.setSpan(new ForegroundColorSpan(FeentyStyle.current().muted), numberPart.length() + sessionNamePart.length(), fullSessionTitle.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
         sessionTitleView.setText(fullSessionTitleStyled);
 
@@ -88,7 +85,7 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
         } else {
             sessionTitleView.setPaintFlags(sessionTitleView.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         }
-        int color = sessionRunning || sessionAtRow.getExitStatus() == 0 ? FeentyPalette.TEXT : FeentyPalette.ERROR;
+        int color = sessionRunning || sessionAtRow.getExitStatus() == 0 ? FeentyStyle.TEXT : FeentyStyle.ERROR;
         sessionTitleView.setTextColor(color);
         return sessionRowView;
     }

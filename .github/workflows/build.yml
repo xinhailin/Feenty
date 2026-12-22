@@ -44,4 +44,4 @@ jobs:
           gh release create "build-${{ github.run_number }}" app/build/outputs/apk/debug/*.apk \
             --target "${{ github.sha }}" \
             --title "Feenty build ${{ github.run_number }}" \
-            --notes "Most phones need the arm64-v8a APK; use universal if unsure. Installs over earlier Feenty builds and over Termux from GitHub, keeping files. Termux from F-Droid or Google Play must be backed up and uninstalled first. Termux add-ons from GitHub work with Feenty."
+            --notes "Most phones need the arm64-v8a APK; use universal if unsure. Installs over earlier Feenty builds and over Termux from GitHub, keeping files. Termux from F-Droid or Google Play must be backed up and uninstalled first. Termux add-ons from GitHub work with Feenty. Three styles (Dusk, Contour, Silk): switch with fdx visual."

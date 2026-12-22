@@ -1,0 +1,93 @@
+package com.termux.app.feenty;
+
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
+import android.view.View;
+import android.view.Window;
+import android.widget.ImageButton;
+import android.widget.TextView;
+
+import com.termux.R;
+import com.termux.app.TermuxActivity;
+import com.termux.shared.theme.FeentyStyle;
+
+/** Colors the parts of the terminal screen around the text to match the current style. */
+public final class FeentyChrome {
+
+    private FeentyChrome() {}
+
+    public static void apply(TermuxActivity activity) {
+        FeentyStyle style = FeentyStyle.current();
+
+        Window window = activity.getWindow();
+        Drawable background = window.getDecorView().getBackground();
+        if (!(background instanceof FeentyBackdrop) || ((FeentyBackdrop) background).getStyle() != style)
+            window.getDecorView().setBackground(new FeentyBackdrop(style));
+        // The sky of the artwork continues behind the status bar
+        window.setStatusBarColor(Color.TRANSPARENT);
+        window.setNavigationBarColor(style.tray);
+
+        View toolbar = activity.findViewById(R.id.terminal_toolbar_view_pager);
+        if (toolbar != null) toolbar.setBackgroundColor(style.tray);
+
+        View drawer = activity.findViewById(R.id.left_drawer);
+        if (drawer != null) {
+            // A one dp line along the right edge
+            LayerDrawable surface = new LayerDrawable(new Drawable[]{
+                new ColorDrawable(style.line), new ColorDrawable(style.surface)});
+            surface.setLayerInset(1, 0, 0, Math.round(dp(1)), 0);
+            drawer.setBackground(surface);
+        }
+
+        ImageButton settings = activity.findViewById(R.id.settings_button);
+        if (settings != null) settings.setImageTintList(ColorStateList.valueOf(style.accent));
+        TextView newSession = activity.findViewById(R.id.new_session_button);
+        if (newSession != null) newSession.setTextColor(style.accent);
+    }
+
+    /** Row in the session list: the current session is filled, with an accent bar. */
+    public static Drawable sessionBackground() {
+        FeentyStyle style = FeentyStyle.current();
+
+        GradientDrawable bar = rounded(style.accent);
+        GradientDrawable fill = rounded(style.keyArrow);
+        LayerDrawable current = new LayerDrawable(new Drawable[]{bar, fill});
+        current.setLayerInset(0, Math.round(dp(8)), Math.round(dp(2)), Math.round(dp(8)), Math.round(dp(2)));
+        current.setLayerInset(1, Math.round(dp(11)), Math.round(dp(2)), Math.round(dp(8)), Math.round(dp(2)));
+
+        StateListDrawable states = new StateListDrawable();
+        states.addState(new int[]{android.R.attr.state_activated}, current);
+        states.addState(new int[]{}, new RippleDrawable(ColorStateList.valueOf(style.keyPressed), null,
+            new ColorDrawable(Color.WHITE)));
+        return states;
+    }
+
+    /** Field on the second page of the toolbar, for typing a whole line. */
+    public static void styleTextInput(View input) {
+        FeentyStyle style = FeentyStyle.current();
+        GradientDrawable field = rounded(style.key);
+        field.setStroke(Math.round(dp(1)), style.line);
+        input.setBackground(new InsetDrawable(field, Math.round(dp(3))));
+        input.setPadding(Math.round(dp(13)), 0, Math.round(dp(13)), 0);
+    }
+
+    private static GradientDrawable rounded(int color) {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(color);
+        shape.setCornerRadius(dp(8));
+        return shape;
+    }
+
+    private static float dp(float value) {
+        return value * Resources.getSystem().getDisplayMetrics().density;
+    }
+
+}

@@ -9,7 +9,7 @@
     <color name="red_400">#FFD6B77C</color>
     <color name="red_800">#FF9C8455</color>
 
-    <!-- Feenty palette. Keep in sync with FeentyPalette.java. -->
+    <!-- Feenty colors for the screens that look the same in every style. -->
     <color name="feenty_bg">#FF161A21</color>
     <color name="feenty_surface">#FF1C212A</color>
     <color name="feenty_key">#FF252B36</color>

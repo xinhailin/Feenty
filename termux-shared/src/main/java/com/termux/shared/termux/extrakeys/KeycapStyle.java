@@ -15,11 +15,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.android.material.button.MaterialButton;
-import com.termux.shared.theme.FeentyPalette;
+import com.termux.shared.theme.FeentyStyle;
 
 /**
- * Feenty look for the extra keys: keycaps like a physical keyboard. A locked CTRL, ALT, SHIFT or FN
- * lights a small indicator, like a caps lock light.
+ * Feenty look for the extra keys: rounded keys in the colors of the current style, with the arrows
+ * picked out in its accent. A locked CTRL, ALT, SHIFT or FN lights a small indicator, like a caps
+ * lock light.
  */
 final class KeycapStyle {
 
@@ -45,20 +46,22 @@ final class KeycapStyle {
     }
 
     static void apply(MaterialButton button, String key, State state) {
-        button.setBackground(new Keycap(faceColor(key, state), state));
+        FeentyStyle style = FeentyStyle.current();
+        boolean arrow = isArrow(key);
+
+        int face = state == State.PRESSED ? style.keyPressed
+            : state == State.ACTIVE ? style.keyLocked
+            : arrow ? style.keyArrow : style.key;
+        // A faint outline, in the accent color for the arrows and locked keys
+        int border = arrow || state == State.ACTIVE ? (style.accent & 0x00FFFFFF) | 0x4D000000 : 0x12FFFFFF;
+        button.setBackground(new Keycap(face, border, style.accent, state));
         // The Material text button style tints backgrounds transparent, which would hide ours
         button.setBackgroundTintList(null);
-        if (state == State.ACTIVE)
-            button.setTextColor(FeentyPalette.ACCENT);
-        else
-            button.setTextColor(isNamedKey(key) && state == State.IDLE ? FeentyPalette.MUTED : FeentyPalette.TEXT);
-    }
 
-    private static int faceColor(String key, State state) {
-        if (state == State.PRESSED) return FeentyPalette.KEY_PRESSED;
-        if (state == State.ACTIVE) return FeentyPalette.KEY_LOCKED;
-        // The arrows are lighter so they read as one cluster
-        return isArrow(key) ? FeentyPalette.KEY_STRONG : FeentyPalette.KEY;
+        if (arrow || state == State.ACTIVE)
+            button.setTextColor(style.accent);
+        else
+            button.setTextColor(isNamedKey(key) && state == State.IDLE ? FeentyStyle.KEY_TEXT : FeentyStyle.TEXT);
     }
 
     private static boolean isArrow(String key) {
@@ -88,34 +91,40 @@ final class KeycapStyle {
 
         private final float mDensity = Resources.getSystem().getDisplayMetrics().density;
         private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final int mFaceColor;
+        private final int mFaceColor, mBorderColor, mAccentColor;
         private final State mState;
 
-        Keycap(int faceColor, State state) {
+        Keycap(int faceColor, int borderColor, int accentColor, State state) {
             mFaceColor = faceColor;
+            mBorderColor = borderColor;
+            mAccentColor = accentColor;
             mState = state;
         }
 
         @Override
         public void draw(@NonNull Canvas canvas) {
             Rect bounds = getBounds();
-            float gap = 2 * mDensity;
-            float radius = 6 * mDensity;
+            float gap = 2.3f * mDensity;
+            float radius = 9 * mDensity;
+            // A pressed key moves down a little
+            float sink = mState == State.PRESSED ? mDensity : 0;
 
-            RectF edge = new RectF(bounds.left + gap, bounds.top + gap, bounds.right - gap, bounds.bottom - gap);
-            mPaint.setColor(FeentyPalette.KEY_EDGE);
-            canvas.drawRoundRect(edge, radius, radius, mPaint);
-
-            // A pressed key sinks towards its bottom edge
-            boolean pressed = mState == State.PRESSED;
-            RectF face = new RectF(edge.left, edge.top + (pressed ? mDensity : 0),
-                edge.right, edge.bottom - (pressed ? 0.5f : 2) * mDensity);
+            RectF face = new RectF(bounds.left + gap, bounds.top + gap + sink,
+                bounds.right - gap, bounds.bottom - gap + sink);
+            mPaint.setStyle(Paint.Style.FILL);
             mPaint.setColor(mFaceColor);
             canvas.drawRoundRect(face, radius, radius, mPaint);
 
+            mPaint.setStyle(Paint.Style.STROKE);
+            mPaint.setStrokeWidth(mDensity);
+            mPaint.setColor(mBorderColor);
+            face.inset(mDensity / 2, mDensity / 2);
+            canvas.drawRoundRect(face, radius, radius, mPaint);
+            mPaint.setStyle(Paint.Style.FILL);
+
             if (mState == State.ACTIVE) {
                 float half = face.width() * 0.18f;
-                mPaint.setColor(FeentyPalette.ACCENT);
+                mPaint.setColor(mAccentColor);
                 canvas.drawRoundRect(new RectF(face.centerX() - half, face.bottom - 4.5f * mDensity,
                     face.centerX() + half, face.bottom - 2.5f * mDensity), mDensity, mDensity, mPaint);
             }

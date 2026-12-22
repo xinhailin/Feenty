@@ -127,6 +127,50 @@ sleep 2
 adb shell input swipe 900 2220 150 2220 250
 shot 8b-text-input
 
+# The three styles, switched from inside the terminal
+style_is() { in_app grep -qx "$1" files/home/.termux/feenty-style; }
+restart() { adb shell am force-stop com.termux; launch; sleep 8; }
+welcome() { type_line "clear"; type_line "bash .termux/motd.sh"; }
+
+restart
+type_line "clear"
+type_line "fdx visual"
+sleep 4
+shot 10-visual-menu
+type_line "2"
+sleep 8
+style_is contour; result "fdx visual menu switches to Contour" $?
+welcome; shot 11-contour
+type_line "fdx vsal silk"
+sleep 8
+style_is silk; result "fdx vsal switches to Silk" $?
+welcome; shot 12-silk
+restart; shot 12b-silk-after-restart
+open_drawer; shot 13-silk-drawer
+adb shell input keyevent 4
+sleep 2
+launch
+type_line "fdx visual dusk"
+sleep 8
+style_is dusk; result "fdx visual dusk switches back" $?
+welcome; shot 14-dusk
+type_line "ls /data/data/com.termux/files/usr/bin"
+shot 14b-dusk-full-of-text
+
+# The artwork should stay put behind the soft keyboard, and fill a landscape screen
+welcome
+adb shell settings put secure show_ime_with_hard_keyboard 1
+adb shell input tap 540 900
+shot 15-dusk-keyboard
+adb shell settings put secure show_ime_with_hard_keyboard 0
+restart
+adb shell settings put system accelerometer_rotation 0
+adb shell settings put system user_rotation 1
+sleep 5
+shot 16-dusk-landscape
+adb shell settings put system user_rotation 0
+sleep 3
+
 adb logcat -d > "$OUT/logcat.txt"
 ! grep -A8 'FATAL EXCEPTION' "$OUT/logcat.txt" | grep -q 'Process: com.termux'; result "no crashes" $?
 
@@ -144,6 +188,18 @@ wait_for_file files/usr/bin/fdx 60; result "fdx added to existing install" $?
 in_app grep -q keep-me files/home/marker; result "files kept" $?
 sleep 5
 shot 9-upgraded
+
+# Updating from the previous Feenty release brings the new welcome message along
+adb uninstall com.termux >/dev/null 2>&1
+curl -fsSL -o "$OUT/addons/previous.apk" https://github.com/xinhailin/Feenty/releases/download/build-2/feenty_build-2_x86_64.apk
+adb install "$OUT/addons/previous.apk" && launch && wait_for_file files/usr/bin/fdx 240
+result "previous Feenty set up" $?
+sleep 5
+adb install -r "$APK"; result "update over previous Feenty" $?
+launch
+sleep 8
+in_app grep -q feenty-style files/home/.termux/motd.sh; result "welcome message updated" $?
+shot 17-updated
 
 rm -rf "$OUT/addons" "$OUT/ui.xml"
 echo "----- summary"; cat "$OUT/summary.txt"
