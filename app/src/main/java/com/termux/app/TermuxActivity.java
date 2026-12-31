@@ -39,6 +39,7 @@ import com.termux.shared.data.DataUtils;
 import com.termux.shared.termux.TermuxConstants;
 import com.termux.shared.termux.TermuxConstants.TERMUX_APP.TERMUX_ACTIVITY;
 import com.termux.app.activities.HelpActivity;
+import com.termux.app.feenty.FeentyAutoStart;
 import com.termux.app.feenty.FeentyChrome;
 import com.termux.app.activities.SettingsActivity;
 import com.termux.shared.termux.crash.TermuxCrashUtils;
@@ -283,6 +284,14 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     }
 
     @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        // Reopened from the icon while still in the background
+        if (mTermuxService != null && FeentyAutoStart.isOpenedFromIcon(intent))
+            FeentyAutoStart.run(getCurrentSession(), 1500);
+    }
+
+    @Override
     public void onStart() {
         super.onStart();
 
@@ -407,6 +416,9 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                             launchFailsafe = intent.getExtras().getBoolean(TERMUX_ACTIVITY.EXTRA_FAILSAFE_SESSION, false);
                         }
                         mTermuxTerminalSessionActivityClient.addNewSession(launchFailsafe, null);
+                        // A new install unpacks its packages first, so allow plenty of time
+                        if (!launchFailsafe && FeentyAutoStart.isOpenedFromIcon(intent))
+                            FeentyAutoStart.run(getCurrentSession(), 180_000);
                     } catch (WindowManager.BadTokenException e) {
                         // Activity finished - ignore.
                     }
@@ -425,6 +437,9 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                 mTermuxTerminalSessionActivityClient.addNewSession(isFailSafe, null);
             } else {
                 mTermuxTerminalSessionActivityClient.setCurrentSession(mTermuxTerminalSessionActivityClient.getCurrentStoredSessionOrLast());
+                // Reopened from the icon after leaving with the back button
+                if (!mIsActivityRecreated && FeentyAutoStart.isOpenedFromIcon(intent))
+                    FeentyAutoStart.run(getCurrentSession(), 1500);
             }
         }
 

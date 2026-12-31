@@ -31,6 +31,7 @@ Commands:
   ${C_CMD}clean${C_OFF}                 Empty the download cache
   ${C_CMD}autoclean${C_OFF}             Remove outdated cached downloads
   ${C_CMD}visual [name]${C_OFF}         Change the look: dusk, contour or silk
+  ${C_CMD}start [off|on|command]${C_OFF} What runs when Feenty opens
 
   --check-mirror        Test the mirrors again first
 HELP
@@ -87,10 +88,46 @@ MENU
 	fi
 }
 
+START_FILE="$HOME/.termux/feenty-start"
+
+# What runs each time Feenty is opened from its icon.
+start_command() {
+	mkdir -p "${START_FILE%/*}"
+	case "$*" in
+		'')
+			local now=termux-change-repo
+			[ -r "$START_FILE" ] && read -r now < "$START_FILE"
+			if [ "$now" = off ] || [ -z "$now" ]; then
+				echo "Nothing runs when Feenty opens. Turn it on with: fdx start on"
+			else
+				echo "When Feenty opens it runs: ${C_CMD}$now${C_OFF}"
+				echo "Turn it off with: fdx start off"
+			fi
+			;;
+		off)
+			echo off > "$START_FILE"
+			echo "Nothing will run when Feenty opens."
+			;;
+		on)
+			rm -f "$START_FILE"
+			echo "termux-change-repo will run when Feenty opens."
+			;;
+		*)
+			printf '%s\n' "$*" > "$START_FILE"
+			echo "'$*' will run when Feenty opens."
+			;;
+	esac
+}
+
 # "vsal" is accepted as a short spelling of "visual".
 case "${1-}" in
 	visual|vsal)
 		visual "${2-}"
+		exit
+		;;
+	start)
+		shift
+		start_command "$@"
 		exit
 		;;
 esac

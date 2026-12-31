@@ -32,7 +32,8 @@ public final class FeentySetup {
     /** SHA-256 of the welcome messages shipped by earlier builds, replaced only while unmodified. */
     private static final List<String> OLD_MOTD_SHA256 = Arrays.asList(
         "f3ffd5556c8077fbde7c26e2769ca1ee9add8bd3f7dd77a9cb60960df5c9a5e2",
-        "a563a70e190e3993ad4f7e94d03ddcfcc86fbb9eaf2b3f15cf1ffd4b406c49a0");
+        "a563a70e190e3993ad4f7e94d03ddcfcc86fbb9eaf2b3f15cf1ffd4b406c49a0",
+        "3e52694325a8da93e7e13f64252601f081d210ca93b5a6f51ede47b72072d1f9");
 
     private FeentySetup() {}
 

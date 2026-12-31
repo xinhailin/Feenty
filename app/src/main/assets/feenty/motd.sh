@@ -23,4 +23,5 @@ printf '%s\n' \
 "  pkg upgrade          ${D}upgrade everything${O}" \
 "" \
 "  fdx visual           ${D}change the look${O}" \
+"  fdx start off        ${D}no mirror menu at start${O}" \
 ""
