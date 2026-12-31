@@ -141,8 +141,10 @@ shot 8b-text-input
 
 # The arrow pad works: up brings the last command back
 restart() { adb shell am force-stop com.termux; launch; sleep 8; }
+# Kept in a script: the device's shell would act on a ">>" typed through adb
+in_app sh -c "'echo \"echo pad >> pad.log\" > files/home/pad.sh'"
 restart
-type_line "echo pad >> pad.log"
+type_line "bash pad.sh"
 sleep 3
 tap_node 'text="↑"'
 sleep 1
