@@ -2,6 +2,7 @@ package com.termux.app.feenty;
 
 import android.content.res.Resources;
 import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
@@ -10,6 +11,7 @@ import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.RadialGradient;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 
@@ -25,12 +27,15 @@ import com.termux.shared.theme.FeentyStyle;
  * Scenes are laid out on a canvas 540 units wide. Positions that matter are measured up from the
  * bottom of the terminal area, just above the extra keys. The tallest height seen is used, so the
  * scene stays where it is when the soft keyboard opens.
+ *
+ * The artwork is dimmed while there is text on top of it, see {@link #setDim}.
  */
 public final class FeentyBackdrop extends Drawable {
 
     private final FeentyStyle mStyle;
     private Bitmap mBitmap;
     private int mWidth, mHeight;
+    private float mDim;
 
     public FeentyBackdrop(FeentyStyle style) {
         mStyle = style;
@@ -38,6 +43,13 @@ public final class FeentyBackdrop extends Drawable {
 
     public FeentyStyle getStyle() {
         return mStyle;
+    }
+
+    /** How far to fade the artwork into the background color, from 0 (not at all) to 1. */
+    public void setDim(float dim) {
+        if (Math.abs(dim - mDim) < .02f) return;
+        mDim = dim;
+        invalidateSelf();
     }
 
     @Override
@@ -58,6 +70,8 @@ public final class FeentyBackdrop extends Drawable {
         if (mWidth <= 0 || mHeight <= 0) return;
         if (mBitmap == null) mBitmap = render(mWidth, mHeight);
         canvas.drawBitmap(mBitmap, getBounds().left, getBounds().top, null);
+        if (mDim > 0)
+            canvas.drawColor((Math.round(mDim * 255) << 24) | (mStyle.background & 0x00FFFFFF));
     }
 
     private Bitmap render(int width, int height) {
@@ -71,6 +85,9 @@ public final class FeentyBackdrop extends Drawable {
 
         float w = width / unit, h = height / unit, bottom = bottomPx / unit;
         switch (mStyle) {
+            case QUEST:
+                quest(canvas, w, h, bottom);
+                break;
             case CONTOUR:
                 contour(canvas, w, h, bottom);
                 break;
@@ -100,6 +117,165 @@ public final class FeentyBackdrop extends Drawable {
     /** A soft round light fading to nothing. */
     private static void glow(Canvas canvas, float w, float h, float x, float y, float radius, int color) {
         fill(canvas, w, h, new RadialGradient(x, y, radius, color, color & 0x00FFFFFF, Shader.TileMode.CLAMP));
+    }
+
+    /** A moonlit kingdom: stars, a full moon, mountains, a lit castle, pine forest and fireflies. */
+    private void quest(Canvas canvas, float w, float h, float bottom) {
+        fill(canvas, w, h, vertical(0, bottom,
+            new int[]{0xFF090D26, 0xFF141C44, 0xFF2B3568, 0xFF4B4F86}, new float[]{0f, .45f, .72f, .88f}));
+        // Positions across the sky were laid out on a screen 540 wide
+        float wide = w / 540f;
+
+        Paint paint = paint();
+        long[] seed = {11};
+        for (int i = 0; i < 150 * wide; i++) {
+            float x = next(seed) * w;
+            float y = next(seed) * bottom * .62f;
+            float radius = .4f + next(seed) * .9f;
+            paint.setColor(((int) ((.12f + next(seed) * .45f) * 255) << 24) | 0x00FFF6DE);
+            canvas.drawCircle(x, y, radius, paint);
+        }
+        paint.setColor(0xBFFFF0C8);
+        for (int i = 0; i < 9; i++) {
+            float x = 30 + next(seed) * (w - 60);
+            float y = 30 + next(seed) * 520;
+            sparkle(canvas, paint, x, y, 3 + next(seed) * 4);
+        }
+
+        float moonX = 398 * wide, moonY = bottom - 436;
+        fill(canvas, w, h, new RadialGradient(moonX, moonY, 270,
+            new int[]{0x57F6E8BE, 0x57F6E8BE, 0x00F6E8BE}, new float[]{0f, 60 / 270f, 1f}, Shader.TileMode.CLAMP));
+        Paint moon = paint();
+        moon.setShader(new RadialGradient(moonX - 26, moonY - 28, 122,
+            new int[]{0xFFFFFAEA, 0xFFF3E5BD, 0xFFD9C08A}, new float[]{0f, .65f, 1f}, Shader.TileMode.CLAMP));
+        canvas.drawCircle(moonX, moonY, 88, moon);
+        paint.setColor(0x38BEA46E);
+        float[][] craters = {{-28, -20, 17}, {22, 14, 22}, {-8, 40, 10}, {38, -34, 9}, {-46, 22, 7}};
+        for (float[] crater : craters)
+            canvas.drawCircle(moonX + crater[0], moonY + crater[1], crater[2], paint);
+
+        Paint cloud = paint();
+        cloud.setColor(0x8C6068A0);
+        cloud.setMaskFilter(new BlurMaskFilter(7, BlurMaskFilter.Blur.NORMAL));
+        float[][] clouds = {{330, 44, 110, 11}, {470, 66, 90, 9}, {90, 130, 130, 12}, {240, -150, 80, 6}};
+        for (float[] c : clouds) {
+            float x = c[0] * wide, y = moonY + c[1];
+            canvas.drawOval(new RectF(x - c[2], y - c[3], x + c[2], y + c[3]), cloud);
+        }
+
+        Path mountains = new Path();
+        mountains.moveTo(0, h);
+        float[][] peaks = {{0, 250}, {70, 316}, {125, 262}, {200, 338}, {285, 236}, {360, 286}, {430, 232},
+            {500, 300}, {540, 270}};
+        for (float[] peak : peaks) mountains.lineTo(peak[0] * wide, bottom - peak[1]);
+        mountains.lineTo(w, h);
+        mountains.close();
+        paint.setShader(vertical(bottom - 338, bottom, new int[]{0xFF3A4380, 0xFF222A57}, null));
+        canvas.drawPath(mountains, paint);
+        paint.setShader(null);
+
+        castle(canvas, bottom);
+
+        forest(canvas, w, h, bottom - 132, 30, 15, 0xFF182050, 3);
+        forest(canvas, w, h, bottom - 84, 40, 19, 0xFF111839, 8);
+        forest(canvas, w, h, bottom - 30, 50, 25, 0xFF090E24, 21);
+
+        Paint firefly = paint();
+        firefly.setShadowLayer(10, 0, 0, 0xFFFFD27A);
+        long[] flies = {5};
+        for (int i = 0; i < 26 * wide; i++) {
+            float x = next(flies) * w;
+            float y = bottom - 20 - next(flies) * 190;
+            float radius = .9f + next(flies) * 1.3f;
+            firefly.setColor(((int) ((.35f + next(flies) * .6f) * 255) << 24) | 0x00FFDC8C);
+            canvas.drawCircle(x, y, radius, firefly);
+        }
+    }
+
+    /** A four pointed star. */
+    private static void sparkle(Canvas canvas, Paint paint, float x, float y, float r) {
+        Path path = new Path();
+        path.moveTo(x, y - r);
+        path.quadTo(x, y, x + r, y);
+        path.quadTo(x, y, x, y + r);
+        path.quadTo(x, y, x - r, y);
+        path.quadTo(x, y, x, y - r);
+        canvas.drawPath(path, paint);
+    }
+
+    private static void triangle(Canvas canvas, Paint paint, float x1, float y1, float x2, float y2,
+                                 float x3, float y3) {
+        Path path = new Path();
+        path.moveTo(x1, y1);
+        path.lineTo(x2, y2);
+        path.lineTo(x3, y3);
+        path.close();
+        canvas.drawPath(path, paint);
+    }
+
+    /** The castle on its rock, at the left. */
+    private static void castle(Canvas canvas, float bottom) {
+        Paint stone = paint();
+        stone.setColor(0xFF141A3C);
+        Path rock = new Path();
+        rock.moveTo(40, bottom - 90);
+        rock.lineTo(74, bottom - 190);
+        rock.lineTo(96, bottom - 222);
+        rock.lineTo(212, bottom - 226);
+        rock.lineTo(240, bottom - 180);
+        rock.lineTo(288, bottom - 90);
+        rock.close();
+        canvas.drawPath(rock, stone);
+
+        Paint roof = paint();
+        roof.setColor(0xFF1D2450);
+        Paint flag = paint();
+        flag.setColor(0xFFE8C36A);
+        // Left edge, width, height of the wall top, height of the roof
+        float[][] towers = {{100, 22, 292, 34}, {128, 34, 330, 48}, {172, 20, 306, 36}, {196, 18, 272, 28}};
+        for (float[] tower : towers) {
+            float x = tower[0], width = tower[1], top = bottom - tower[2], tip = top - tower[3];
+            float middle = x + width / 2;
+            canvas.drawRect(x, top, x + width, bottom - 214, stone);
+            triangle(canvas, roof, x - 5, top, middle, tip, x + width + 5, top);
+            canvas.drawRect(middle - .6f, tip - 9, middle + .6f, tip, flag);
+            triangle(canvas, flag, middle, tip - 9, middle + 11, tip - 6, middle, tip - 3);
+        }
+
+        canvas.drawRect(98, bottom - 256, 216, bottom - 214, stone);
+        for (float x = 98; x < 214; x += 14)
+            canvas.drawRect(x, bottom - 263, x + 8, bottom - 255, stone);
+
+        Paint window = paint();
+        window.setColor(0xFFFFC978);
+        window.setShadowLayer(9, 0, 0, 0xFFFFB35C);
+        float[][] windows = {{109, 276}, {141, 308}, {150, 308}, {145, 284}, {180, 290}, {203, 258}, {119, 240},
+            {164, 240}, {190, 242}};
+        for (float[] at : windows) {
+            float y = bottom - at[1];
+            canvas.drawRoundRect(new RectF(at[0], y, at[0] + 4.5f, y + 9), 2.2f, 2.2f, window);
+        }
+    }
+
+    /** A row of pine trees. */
+    private static void forest(Canvas canvas, float w, float h, float base, float height, float step,
+                               int color, long start) {
+        long[] seed = {start};
+        Path path = new Path();
+        path.moveTo(0, h);
+        path.lineTo(0, base);
+        for (float x = -10; x < w + 20; x += step) {
+            float tree = height * (.6f + next(seed) * .7f);
+            float ground = (float) (base + Math.sin(x * .018 + start) * 14);
+            path.lineTo(x, ground);
+            path.lineTo(x + step * .5f, ground - tree);
+            path.lineTo(x + step, ground);
+        }
+        path.lineTo(w, h);
+        path.close();
+        Paint paint = paint();
+        paint.setColor(color);
+        canvas.drawPath(path, paint);
     }
 
     private void dusk(Canvas canvas, float w, float h, float bottom) {

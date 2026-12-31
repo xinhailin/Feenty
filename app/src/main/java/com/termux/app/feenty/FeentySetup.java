@@ -20,13 +20,14 @@ import java.util.List;
 
 /**
  * Installs the Feenty additions on top of the Termux bootstrap: the {@code fdx} command (another name
- * for {@code pkg}), the shell prompt and the welcome message.
+ * for {@code pkg}), the shell prompt, the menu colors and the welcome message.
  */
 public final class FeentySetup {
 
     private static final String LOG_TAG = "FeentySetup";
 
-    private static final String SHELL_SETUP_PATH = TermuxConstants.TERMUX_ETC_PREFIX_DIR_PATH + "/feenty/shell.sh";
+    private static final String SHELL_SETUP_DIR = TermuxConstants.TERMUX_ETC_PREFIX_DIR_PATH + "/feenty";
+    private static final String SHELL_SETUP_PATH = SHELL_SETUP_DIR + "/shell.sh";
     private static final String SHELL_SETUP_HOOK = "[ -r " + SHELL_SETUP_PATH + " ] && . " + SHELL_SETUP_PATH;
 
     /** SHA-256 of the welcome messages shipped by earlier builds, replaced only while unmodified. */
@@ -46,6 +47,8 @@ public final class FeentySetup {
             // Owned by Feenty, so always refreshed to match the installed app version.
             copyAsset(context, "feenty/fdx", new File(TermuxConstants.TERMUX_BIN_PREFIX_DIR_PATH, "fdx"), 0700);
             copyAsset(context, "feenty/shell.sh", new File(SHELL_SETUP_PATH), 0600);
+            copyAsset(context, "feenty/xp.sh", new File(SHELL_SETUP_DIR, "xp.sh"), 0600);
+            copyAsset(context, "feenty/dialogrc", new File(SHELL_SETUP_DIR, "dialogrc"), 0600);
 
             // bash.bashrc can be replaced by a package upgrade, so the hook is checked each time.
             String content = new String(readAll(new FileInputStream(bashrc)), StandardCharsets.UTF_8);
@@ -58,9 +61,26 @@ public final class FeentySetup {
             // Belongs to the user once created or edited.
             File motd = new File(TermuxConstants.TERMUX_DATA_HOME_DIR_PATH, "motd.sh");
             if (!motd.exists() || OLD_MOTD_SHA256.contains(sha256(motd))) copyAsset(context, "feenty/motd.sh", motd, 0700);
+
+            introduceQuest();
         } catch (Exception e) {
             Logger.logStackTraceWithMessage(LOG_TAG, "Failed to apply Feenty setup", e);
         }
+    }
+
+    /**
+     * The Quest look takes the place of an earlier choice of style, once. "fdx visual" switches back
+     * and the choice then stays.
+     */
+    private static void introduceQuest() throws IOException {
+        File settings = new File(TermuxConstants.TERMUX_DATA_HOME_DIR_PATH, ".termux");
+        File introduced = new File(settings, "feenty-quest");
+        if (introduced.exists()) return;
+        if (!settings.isDirectory() && !settings.mkdirs())
+            throw new IOException("Failed to create directory " + settings);
+        File style = new File(settings, "feenty-style");
+        if (style.exists() && !style.delete()) throw new IOException("Failed to delete " + style);
+        if (!introduced.createNewFile()) throw new IOException("Failed to create " + introduced);
     }
 
     private static String sha256(File file) throws Exception {

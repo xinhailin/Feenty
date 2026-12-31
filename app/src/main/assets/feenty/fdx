@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # fdx: Feenty's own name for Termux's "pkg" command. Both work the same way, and
-# packages come from the official Termux repositories and mirrors. "fdx visual" is
-# Feenty's addition and changes the look. This file is rewritten each time Feenty starts.
+# packages come from the official Termux repositories and mirrors. "fdx visual", "fdx start"
+# and "fdx xp" are Feenty's additions. This file is rewritten each time Feenty starts.
 set -eu
 
 PKG_BACKEND="/data/data/com.termux/files/usr/bin/pkg"
@@ -30,8 +30,9 @@ Commands:
   ${C_CMD}list-installed${C_OFF}        List installed packages
   ${C_CMD}clean${C_OFF}                 Empty the download cache
   ${C_CMD}autoclean${C_OFF}             Remove outdated cached downloads
-  ${C_CMD}visual [name]${C_OFF}         Change the look: dusk, contour or silk
+  ${C_CMD}visual [name]${C_OFF}         Change the look: quest, dusk, contour or silk
   ${C_CMD}start [off|on|command]${C_OFF} What runs when Feenty opens
+  ${C_CMD}xp${C_OFF}                    Your level and experience points
 
   --check-mirror        Test the mirrors again first
 HELP
@@ -42,15 +43,16 @@ STYLE_FILE="$HOME/.termux/feenty-style"
 # The accent color of each look, matching the app.
 style_color() {
 	case $1 in
+		dusk) printf '\e[38;2;242;180;140m' ;;
 		contour) printf '\e[38;2;219;192;140m' ;;
 		silk) printf '\e[38;2;143;224;210m' ;;
-		*) printf '\e[38;2;242;180;140m' ;;
+		*) printf '\e[38;2;240;202;116m' ;;
 	esac
 }
 
 # Choose a look. "fdx visual" shows a menu, "fdx visual silk" or "fdx visual 3" picks directly.
 visual() {
-	local choice="${1-}" current=dusk name
+	local choice="${1-}" current=quest name
 	[ -r "$STYLE_FILE" ] && read -r current < "$STYLE_FILE"
 
 	if [ -z "$choice" ]; then
@@ -58,23 +60,25 @@ visual() {
 
   ${C_TITLE}Feenty styles${C_OFF}
 
-  1  $(style_color dusk)Dusk${C_OFF}      sunset over the mountains
-  2  $(style_color contour)Contour${C_OFF}   fine map lines
-  3  $(style_color silk)Silk${C_OFF}      flowing light
+  1  $(style_color quest)Quest${C_OFF}     moonlit kingdom, levels
+  2  $(style_color dusk)Dusk${C_OFF}      sunset over the mountains
+  3  $(style_color contour)Contour${C_OFF}   fine map lines
+  4  $(style_color silk)Silk${C_OFF}      flowing light
 
   Current: ${current^}
 
 MENU
-		read -r -p "  Choose 1-3, or press Enter to keep it: " choice || choice=""
+		read -r -p "  Choose 1-4, or press Enter to keep it: " choice || choice=""
 		[ -n "$choice" ] || return 0
 	fi
 
 	case "${choice,,}" in
-		1|dusk|senja) name=dusk ;;
-		2|contour|kontur) name=contour ;;
-		3|silk|sutra) name=silk ;;
+		1|quest|game) name=quest ;;
+		2|dusk|senja) name=dusk ;;
+		3|contour|kontur) name=contour ;;
+		4|silk|sutra) name=silk ;;
 		*)
-			echo "${C_ERR}[fdx] Error:${C_OFF} unknown style '$choice'. Use dusk, contour or silk." >&2
+			echo "${C_ERR}[fdx] Error:${C_OFF} unknown style '$choice'. Use quest, dusk, contour or silk." >&2
 			return 1
 			;;
 	esac
@@ -119,10 +123,28 @@ start_command() {
 	esac
 }
 
+# Level and experience points of the Quest look.
+show_xp() {
+	. "${PREFIX:-/data/data/com.termux/files/usr}/etc/feenty/xp.sh"
+	__feenty_load_xp
+	echo
+	echo "  ${C_TITLE}Level $__feenty_level${C_OFF}  ($__feenty_total XP in total)"
+	printf '  '
+	__feenty_xp_bar "$(style_color quest)" "" "$C_OFF"
+	echo
+	echo "  +10 XP  a new command that succeeds"
+	echo "  +50 XP  installing packages"
+	echo
+}
+
 # "vsal" is accepted as a short spelling of "visual".
 case "${1-}" in
 	visual|vsal)
 		visual "${2-}"
+		exit
+		;;
+	xp)
+		show_xp
 		exit
 		;;
 	start)

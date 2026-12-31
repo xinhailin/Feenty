@@ -25,6 +25,8 @@ import androidx.annotation.Nullable;
 
 import com.termux.R;
 import com.termux.app.TermuxActivity;
+import com.termux.terminal.TerminalEmulator;
+import com.termux.terminal.TerminalSession;
 import com.termux.shared.theme.FeentyStyle;
 
 /** Colors the parts of the terminal screen around the text to match the current style. */
@@ -65,6 +67,23 @@ public final class FeentyChrome {
         if (settings != null) settings.setImageTintList(ColorStateList.valueOf(style.accent));
         TextView newSession = activity.findViewById(R.id.new_session_button);
         if (newSession != null) newSession.setTextColor(style.accent);
+    }
+
+    /**
+     * Fade the artwork as text fills the screen, so that the text stays easy to read. A cleared
+     * screen shows the whole scene again.
+     */
+    public static void dimForText(TermuxActivity activity) {
+        Drawable background = activity.getWindow().getDecorView().getBackground();
+        if (!(background instanceof FeentyBackdrop)) return;
+
+        TerminalSession session = activity.getCurrentSession();
+        TerminalEmulator emulator = session == null ? null : session.getEmulator();
+        float filled = 0;
+        if (emulator != null && emulator.mRows > 0)
+            // A full screen program uses all of it
+            filled = emulator.isAlternateBufferActive() ? 1 : (emulator.getCursorRow() + 1f) / emulator.mRows;
+        ((FeentyBackdrop) background).setDim(Math.max(0, Math.min(1, (filled - .35f) / .3f)) * .7f);
     }
 
     /** Row in the session list: the current session is filled, with an accent bar. */

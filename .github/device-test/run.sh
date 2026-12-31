@@ -24,6 +24,7 @@ type_line() {
 	adb shell input text "$(printf '%s' "$1" | sed 's/ /%s/g')"
 	adb shell input keyevent 66
 }
+xp() { in_app cat files/home/.termux/feenty-xp 2>/dev/null | tr -dc 0-9; }
 launch() { adb shell am start -W -n com.termux/.app.TermuxActivity >/dev/null; }
 tap_node() { # tap_node <attribute="value">
 	adb shell uiautomator dump /sdcard/ui.xml >/dev/null && adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null
@@ -69,11 +70,21 @@ type_line "pkg install -y tree"
 wait_for_file files/usr/bin/tree 420; result "typing pkg works" $?
 sleep 8
 shot 2-pkg
+[ "$(xp)" -ge 50 ] 2>/dev/null; result "xp: installing a package earns it" $?
 type_line "clear"
 type_line "fdx install -y jq"
 wait_for_file files/usr/bin/jq 300; result "typing fdx works" $?
 sleep 8
 shot 3-fdx
+before=$(xp)
+type_line "false"
+sleep 2
+adb shell input keyevent 66
+sleep 2
+[ "$(xp)" = "$before" ]; result "xp: none for a failed command or an empty line" $?
+type_line "date"
+sleep 3
+[ "$(xp)" -eq $((before + 10)) ] 2>/dev/null; result "xp: a command that works earns 10" $?
 
 # Add-on apps are opened once, as a user would, then the Termux side is exercised
 adb shell monkey -p com.termux.api -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
@@ -127,9 +138,19 @@ sleep 2
 adb shell input swipe 900 2220 150 2220 250
 shot 8b-text-input
 
-# The three styles, switched from inside the terminal
-style_is() { in_app grep -qx "$1" files/home/.termux/feenty-style; }
+# The arrow pad works: up brings the last command back
 restart() { adb shell am force-stop com.termux; launch; sleep 8; }
+restart
+type_line "echo pad >> pad.log"
+sleep 3
+tap_node 'text="↑"'
+sleep 1
+adb shell input keyevent 66
+sleep 3
+[ "$(in_app cat files/home/pad.log | grep -c pad)" = 2 ]; result "up on the arrow pad recalls the command" $?
+
+# The styles, switched from inside the terminal
+style_is() { in_app grep -qx "$1" files/home/.termux/feenty-style; }
 welcome() { type_line "clear"; type_line "bash .termux/motd.sh"; }
 
 restart
@@ -137,7 +158,7 @@ type_line "clear"
 type_line "fdx visual"
 sleep 4
 shot 10-visual-menu
-type_line "2"
+type_line "3"
 sleep 8
 style_is contour; result "fdx visual menu switches to Contour" $?
 welcome; shot 11-contour
@@ -152,22 +173,29 @@ sleep 2
 launch
 type_line "fdx visual dusk"
 sleep 8
-style_is dusk; result "fdx visual dusk switches back" $?
+style_is dusk; result "fdx visual dusk switches" $?
 welcome; shot 14-dusk
+type_line "fdx visual 1"
+sleep 8
+style_is quest; result "fdx visual 1 switches back to Quest" $?
+welcome; shot 14b-quest
+type_line "clear"
+type_line "fdx xp"
+shot 14c-quest-xp
 type_line "ls /data/data/com.termux/files/usr/bin"
-shot 14b-dusk-full-of-text
+shot 14d-quest-full-of-text
 
 # The artwork should stay put behind the soft keyboard, and fill a landscape screen
 welcome
 adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell input tap 540 900
-shot 15-dusk-keyboard
+shot 15-quest-keyboard
 adb shell settings put secure show_ime_with_hard_keyboard 0
 restart
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 1
 sleep 5
-shot 16-dusk-landscape
+shot 16-quest-landscape
 adb shell settings put system user_rotation 0
 sleep 3
 
@@ -240,17 +268,24 @@ in_app grep -q keep-me files/home/marker; result "files kept" $?
 sleep 5
 shot 9-upgraded
 
-# Updating from the previous Feenty release brings the new welcome message along
+# Updating from the previous Feenty release brings the new welcome message and the Quest look
 adb uninstall com.termux >/dev/null 2>&1
-curl -fsSL -o "$OUT/addons/previous.apk" https://github.com/xinhailin/Feenty/releases/download/build-2/feenty_build-2_x86_64.apk
+curl -fsSL -o "$OUT/addons/previous.apk" https://github.com/xinhailin/Feenty/releases/download/build-3/feenty_build-3_x86_64.apk
 adb install "$OUT/addons/previous.apk" && launch && wait_for_file files/usr/bin/fdx 240
 result "previous Feenty set up" $?
 sleep 5
+in_app sh -c "'echo silk > files/home/.termux/feenty-style'"
 adb install -r "$APK"; result "update over previous Feenty" $?
 launch
 sleep 8
-in_app grep -q feenty-style files/home/.termux/motd.sh; result "welcome message updated" $?
+in_app grep -q 'fdx xp' files/home/.termux/motd.sh; result "welcome message updated" $?
+! in_app ls files/home/.termux/feenty-style >/dev/null 2>&1; result "update switches to the Quest look" $?
 shot 17-updated
+in_app sh -c "'echo silk > files/home/.termux/feenty-style'"
+adb shell am force-stop com.termux
+launch
+sleep 8
+style_is silk; result "a style chosen afterwards is kept" $?
 
 rm -rf "$OUT/addons" "$OUT/ui.xml"
 echo "----- summary"; cat "$OUT/summary.txt"

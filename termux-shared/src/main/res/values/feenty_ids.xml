@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Which sides of an arrow key continue into another arrow key, see KeycapStyle. -->
+    <item name="feenty_key_joins" type="id" />
+</resources>

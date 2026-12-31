@@ -120,7 +120,10 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
     public void onTextChanged(@NonNull TerminalSession changedSession) {
         if (!mActivity.isVisible()) return;
 
-        if (mActivity.getCurrentSession() == changedSession) mActivity.getTerminalView().onScreenUpdated();
+        if (mActivity.getCurrentSession() == changedSession) {
+            mActivity.getTerminalView().onScreenUpdated();
+            FeentyChrome.dimForText(mActivity);
+        }
     }
 
     @Override
@@ -532,9 +535,10 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
             boolean isStyleColor = false;
             for (FeentyStyle style : FeentyStyle.values())
                 if (color == style.background) isStyleColor = true;
-            if (isStyleColor)
+            if (isStyleColor) {
                 FeentyChrome.apply(mActivity);
-            else
+                FeentyChrome.dimForText(mActivity);
+            } else
                 mActivity.getWindow().getDecorView().setBackgroundColor(color);
         }
     }

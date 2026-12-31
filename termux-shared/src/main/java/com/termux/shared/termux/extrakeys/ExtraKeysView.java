@@ -412,6 +412,7 @@ public final class ExtraKeysView extends GridLayout {
                 button.setText(buttonInfo.getDisplay());
                 button.setAllCaps(mButtonTextAllCaps);
                 button.setTag(buttonInfo.getKey());
+                KeycapStyle.applyPlace(button, buttons, row, col);
                 KeycapStyle.applyLegend(button, buttonInfo);
                 restoreKeyStyle(button, buttonInfo);
 
