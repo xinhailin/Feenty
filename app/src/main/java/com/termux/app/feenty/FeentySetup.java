@@ -46,9 +46,10 @@ public final class FeentySetup {
         try {
             // Owned by Feenty, so always refreshed to match the installed app version.
             copyAsset(context, "feenty/fdx", new File(TermuxConstants.TERMUX_BIN_PREFIX_DIR_PATH, "fdx"), 0700);
-            copyAsset(context, "feenty/shell.sh", new File(SHELL_SETUP_PATH), 0600);
+            // shell.sh reads the other two, so it comes last.
             copyAsset(context, "feenty/xp.sh", new File(SHELL_SETUP_DIR, "xp.sh"), 0600);
             copyAsset(context, "feenty/dialogrc", new File(SHELL_SETUP_DIR, "dialogrc"), 0600);
+            copyAsset(context, "feenty/shell.sh", new File(SHELL_SETUP_PATH), 0600);
 
             // bash.bashrc can be replaced by a package upgrade, so the hook is checked each time.
             String content = new String(readAll(new FileInputStream(bashrc)), StandardCharsets.UTF_8);
