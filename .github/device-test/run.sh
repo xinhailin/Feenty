@@ -171,6 +171,57 @@ shot 16-dusk-landscape
 adb shell settings put system user_rotation 0
 sleep 3
 
+# termux-change-repo runs each time Feenty is opened from its icon
+icon() { adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.termux/.app.TermuxActivity >/dev/null; }
+menu_shown() { # menu_shown <seconds>
+	for ((i = 0; i < $1; i++)); do
+		adb shell pidof dialog >/dev/null && return 0
+		sleep 1
+	done
+	return 1
+}
+close_menu() { adb shell input keyevent 111; sleep 5; ! adb shell pidof dialog >/dev/null; }
+away_and_back() { adb shell input keyevent 3; sleep 3; icon; }
+
+adb shell am force-stop com.termux
+icon
+menu_shown 30; result "start: mirror menu opens with the app" $?
+shot 18-start-menu
+close_menu; result "start: escape closes the menu" $?
+away_and_back
+menu_shown 15; result "start: opens again after going home" $?
+close_menu
+adb shell input keyevent 4
+sleep 3
+icon
+menu_shown 15; result "start: opens again after the back button" $?
+close_menu
+type_line "clear"
+type_line "exit"
+sleep 5
+icon
+menu_shown 30; result "start: opens again after exit" $?
+close_menu
+type_line "clear"
+type_line "sleep 25"
+sleep 2
+away_and_back
+! menu_shown 6; result "start: a running program is left alone" $?
+sleep 25
+adb shell input text "echo%shalf"
+away_and_back
+! menu_shown 6; result "start: typed text is left alone" $?
+shot 19-typed-text
+adb shell input keyevent 66
+sleep 2
+type_line "fdx start off"
+sleep 2
+away_and_back
+! menu_shown 6; result "start: fdx start off turns it off" $?
+shot 20-start-off
+type_line "fdx start on"
+sleep 2
+
 adb logcat -d > "$OUT/logcat.txt"
 ! grep -A8 'FATAL EXCEPTION' "$OUT/logcat.txt" | grep -q 'Process: com.termux'; result "no crashes" $?
 
