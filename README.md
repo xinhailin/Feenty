@@ -1,6 +1,10 @@
 # Feenty
 
-A calm, professional Android terminal built on [Termux](https://github.com/termux/termux-app).
+An Android terminal that feels like a game, built on [Termux](https://github.com/termux/termux-app).
+
+| Quest | Level up | Mirror menu at opening |
+|:---:|:---:|:---:|
+| ![Quest style](docs/quest.png) | ![Experience points after installing a package](docs/quest-xp.png) | ![termux-change-repo](docs/mirror-menu.png) |
 
 | Dusk | Contour | Silk | `fdx visual` |
 |:---:|:---:|:---:|:---:|
@@ -10,7 +14,9 @@ A calm, professional Android terminal built on [Termux](https://github.com/termu
 
 ## What is different from Termux
 
-- Three styles, each with its own artwork, colors and extra keys. JetBrains Mono, a new drawer and icon.
+- The Quest look: a moonlit kingdom, gold framed keys with an arrow pad, levels and experience points.
+- Three more styles, each with its own artwork, colors and extra keys. JetBrains Mono, a new drawer and icon.
+- `termux-change-repo` opens by itself every time you open the app.
 - `pkg` works as in Termux. `fdx` is another name for the same command.
 - Packages come from the official Termux repositories.
 
@@ -20,11 +26,31 @@ Type `fdx visual` and pick a number, or name the style directly:
 
 | Command | Style |
 |---|---|
-| `fdx visual dusk` | Sunset over mountain ridges (default) |
+| `fdx visual quest` | Moonlit kingdom with levels and XP (default) |
+| `fdx visual dusk` | Sunset over mountain ridges |
 | `fdx visual contour` | Fine map lines |
 | `fdx visual silk` | Flowing ribbons of light |
 
-`fdx vsal` works too. The choice is kept after closing the app.
+`fdx vsal` works too. The choice is kept after closing the app. The artwork fades while there is text over it, and comes back after `clear`.
+
+## Level and XP
+
+| What you do | XP |
+|---|---|
+| Run a command that succeeds | 10 |
+| Install a package with `pkg`, `fdx` or `apt` | 50 |
+
+Going from level 1 to 2 takes 50 XP, from 2 to 3 takes 100, and so on. `fdx xp` shows where you are. The level and the messages show in the Quest style; points also add up in the other styles.
+
+## At every opening
+
+Each time you open Feenty from its icon, including after `exit`, Back or Home, it runs `termux-change-repo`. It waits for an empty prompt, so a running program or a half typed line is left alone. Press Esc to close the menu.
+
+| Command | What it does |
+|---|---|
+| `fdx start off` | Nothing runs when Feenty opens |
+| `fdx start on` | `termux-change-repo` again |
+| `fdx start <command>` | Run a command of your own |
 
 ## Install
 

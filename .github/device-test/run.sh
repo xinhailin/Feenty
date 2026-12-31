@@ -30,8 +30,9 @@ tap_node() { # tap_node <attribute="value">
 	adb shell uiautomator dump /sdcard/ui.xml >/dev/null && adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null
 	local xy
 	xy=$(python3 - "$OUT/ui.xml" "$1" <<'PY'
-import re, sys
-for node in re.findall(r'<node [^>]*>', open(sys.argv[1]).read()):
+import html, re, sys
+# The dump writes characters such as arrows as &#8593;
+for node in map(html.unescape, re.findall(r'<node [^>]*>', open(sys.argv[1]).read())):
     if ' ' + sys.argv[2] in node:
         x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node).groups())
         print((x1 + x2) // 2, (y1 + y2) // 2)

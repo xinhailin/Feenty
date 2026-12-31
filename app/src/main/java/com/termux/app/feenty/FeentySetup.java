@@ -73,7 +73,8 @@ public final class FeentySetup {
      * and the choice then stays.
      */
     private static void introduceQuest() throws IOException {
-        File settings = new File(TermuxConstants.TERMUX_DATA_HOME_DIR_PATH, ".termux");
+        // ~/.termux
+        File settings = new File(TermuxConstants.TERMUX_DATA_HOME_DIR_PATH);
         File introduced = new File(settings, "feenty-quest");
         if (introduced.exists()) return;
         if (!settings.isDirectory() && !settings.mkdirs())
