@@ -1,0 +1,58 @@
+PASS  install Feenty
+PASS  install termux-api-app_v0.54.1+github.debug.apk
+PASS  install termux-boot-app_v0.8.1+github.debug.apk
+PASS  install termux-widget-app_v0.15.0+github.debug.apk
+PASS  install termux-float-app_v0.17.0+github.debug.apk
+PASS  install termux-styling-app_v0.32.1+github.debug.apk
+PASS  install termux-tasker-app_v0.9.0+github.debug.apk
+PASS  install termux-x11-sharedUid-release.apk
+PASS  bootstrap installed
+PASS  xp: logging in earns 2
+PASS  typing pkg works
+PASS  xp: installing a package earns 1
+PASS  typing fdx works
+PASS  xp: dependencies that come along do not count
+PASS  xp: ordinary commands earn nothing
+PASS  typing pkg uninstall works
+PASS  xp: uninstalling a package earns 1
+PASS  xp: an install that changes nothing earns nothing
+PASS  xp: a shell inside the session is not a login
+PASS  xp: a new session earns 2
+PASS  pkg upgrade
+PASS  install API and X11 packages
+PASS  Termux:API answers (battery status)
+PASS  Termux:X11 accepts a client
+PASS  prompt hook kept after upgrade
+PASS  find ctrl key
+PASS  new session from the drawer
+PASS  open settings
+PASS  up on the arrow pad recalls the command
+PASS  fdx visual menu switches to Contour
+PASS  fdx vsal switches to Silk
+PASS  fdx visual dusk switches
+PASS  fdx visual 5 switches to Pixel
+PASS  pixel: the world moves
+PASS  pixel: it stops when the app is not on screen
+PASS  pixel: it moves again on return
+PASS  pixel: still when animations are turned off
+PASS  fdx visual 1 switches back to Quest
+PASS  quest: nothing redraws while idle
+PASS  start: mirror menu opens with the app
+PASS  start: escape closes the menu
+PASS  start: opens again after going home
+PASS  start: opens again after the back button
+PASS  start: opens again after exit
+PASS  start: a running program is left alone
+PASS  start: typed text is left alone
+PASS  start: fdx start off turns it off
+PASS  no crashes
+PASS  official Termux set up
+PASS  Feenty installs over official Termux
+PASS  fdx added to existing install
+PASS  files kept
+PASS  previous Feenty set up
+PASS  previous Feenty installs a package
+PASS  update over previous Feenty
+PASS  welcome message updated
+PASS  the chosen style is kept
+PASS  xp: kept through the update, earlier installs not counted
