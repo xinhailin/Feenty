@@ -56,6 +56,11 @@ xp_is() { # xp_is <number> <what is being checked>
 	[ "$got" = "$1" ]; result "$2" $?
 }
 launch() { adb shell am start -W -n com.termux/.app.TermuxActivity >/dev/null; }
+# pkg otherwise picks any mirror in the world, and one that is in the middle of a sync fails the run
+pin_mirror() {
+	local etc=/data/data/com.termux/files/usr/etc/termux
+	in_app ln -sfn "$etc/mirrors/default" "$etc/chosen_mirrors"
+}
 tap_node() { # tap_node <attribute="value">
 	adb shell uiautomator dump /sdcard/ui.xml >/dev/null && adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null
 	local xy
@@ -95,6 +100,7 @@ done
 launch
 wait_for_file files/usr/bin/fdx 180; result "bootstrap installed" $?
 sleep 8
+pin_mirror
 shot 1-welcome
 xp_is 2 "xp: logging in earns 2"
 
@@ -369,6 +375,7 @@ curl -fsSL -o "$OUT/addons/previous.apk" https://github.com/xinhailin/Feenty/rel
 adb install "$OUT/addons/previous.apk" && launch && wait_for_file files/usr/bin/fdx 240
 result "previous Feenty set up" $?
 sleep 8
+pin_mirror
 # Installed before the update, so it must not count afterwards
 type_line "pkg install -y tree"
 wait_for_file files/usr/bin/tree 420; result "previous Feenty installs a package" $?

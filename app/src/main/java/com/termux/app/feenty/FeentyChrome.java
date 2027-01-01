@@ -41,9 +41,11 @@ public final class FeentyChrome {
         Window window = activity.getWindow();
         Drawable background = window.getDecorView().getBackground();
         if (!(background instanceof FeentyBackdrop) || ((FeentyBackdrop) background).getStyle() != style) {
+            if (background instanceof FeentyBackdrop) ((FeentyBackdrop) background).standOn(null);
             background = new FeentyBackdrop(style);
             window.getDecorView().setBackground(background);
         }
+        ((FeentyBackdrop) background).standOn(activity.findViewById(R.id.terminal_view));
         // The pixel world keeps still when animations are turned off for the whole device
         ((FeentyBackdrop) background).setMoving(Settings.Global.getFloat(activity.getContentResolver(),
             Settings.Global.ANIMATOR_DURATION_SCALE, 1) != 0);

@@ -15,6 +15,7 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -28,7 +29,8 @@ import com.termux.shared.theme.FeentyStyle;
  *
  * Scenes are laid out on a canvas 540 units wide. Positions that matter are measured up from the
  * bottom of the terminal area, just above the extra keys. The tallest height seen is used, so the
- * scene stays where it is when the soft keyboard opens.
+ * scene stays where it is when the soft keyboard opens. The pixel world instead moves its ground up
+ * with the keyboard, see {@link #standOn}, so that the adventurer is still there while typing.
  *
  * The artwork is dimmed while there is text on top of it, see {@link #setDim}.
  */
@@ -50,6 +52,12 @@ public final class FeentyBackdrop extends Drawable implements Runnable {
     private final Paint mSharp = new Paint();
     private long mFrame = 2 * PixelWorld.FRAMES_PER_SECOND, mNextFrame;
     private boolean mMoving = true;
+    /** The art row the adventurer's path runs along. */
+    private int mGround;
+    private View mFloor;
+    private final int[] mFloorAt = new int[2];
+    private final View.OnLayoutChangeListener mFloorMoved =
+        (view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> invalidateSelf();
 
     public FeentyBackdrop(FeentyStyle style) {
         mStyle = style;
@@ -68,6 +76,18 @@ public final class FeentyBackdrop extends Drawable implements Runnable {
     public void setMoving(boolean moving) {
         mMoving = moving;
         if (!moving) unscheduleSelf(this);
+        invalidateSelf();
+    }
+
+    /**
+     * The view whose bottom edge the pixel world stands on, which is the terminal, or null to let go
+     * of it.
+     */
+    public void standOn(@Nullable View floor) {
+        if (floor == mFloor) return;
+        if (mFloor != null) mFloor.removeOnLayoutChangeListener(mFloorMoved);
+        mFloor = floor;
+        if (floor != null) floor.addOnLayoutChangeListener(mFloorMoved);
         invalidateSelf();
     }
 
@@ -106,6 +126,9 @@ public final class FeentyBackdrop extends Drawable implements Runnable {
 
     private void drawPixelWorld(Canvas canvas) {
         if (mBitmap == null) createPixelWorld();
+        // The soft keyboard moves the terminal, and the world with it
+        int ground = pixelGround();
+        if (ground != mGround) createScene(ground);
 
         canvas.save();
         canvas.translate(getBounds().left, getBounds().top);
@@ -127,10 +150,26 @@ public final class FeentyBackdrop extends Drawable implements Runnable {
         mPixelSize = Math.max(2, Math.round(Math.min(mWidth, bottomPx * .8f) / PIXELS_ACROSS));
         int width = (mWidth + mPixelSize - 1) / mPixelSize;
         int height = (mHeight + mPixelSize - 1) / mPixelSize;
-        mWorld = new PixelWorld(width, height, Math.round(bottomPx / mPixelSize) - 20);
         mPixels = new int[width * height];
         mBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        createScene(pixelGround());
+    }
+
+    private void createScene(int ground) {
+        mGround = ground;
+        mWorld = new PixelWorld(mBitmap.getWidth(), mBitmap.getHeight(), ground);
         renderFrame();
+    }
+
+    /** Just above the bottom of the terminal. */
+    private int pixelGround() {
+        // Until the terminal has been laid out, allow for the extra keys and navigation bar
+        float floor = mHeight - 123 * Resources.getSystem().getDisplayMetrics().density;
+        if (mFloor != null && mFloor.getHeight() > 0) {
+            mFloor.getLocationInWindow(mFloorAt);
+            floor = mFloorAt[1] + mFloor.getHeight();
+        }
+        return Math.max(40, Math.round(floor / mPixelSize) - 15);
     }
 
     private void renderFrame() {

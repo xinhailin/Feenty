@@ -111,8 +111,12 @@ final class PixelWorld {
                 sky[y * mWidth + x] = rest > (BAYER[y & 3][x & 3] + .5f) / 16f ? SKY[band + 1] : SKY[band];
         }
 
-        // Full moon with a halo in steps
-        int moonX = Math.round(mWidth * .73f), moonY = Math.max(22, mGround - 142), radius = 17;
+        // Full moon with a halo in steps. With the keyboard open on an upright phone there is little
+        // sky, so the moon moves into the corner, out of the way of the text
+        boolean little = mGround < 210 && mWidth < mGround * 1.3f;
+        int moonX = little ? mWidth - 17 : Math.round(mWidth * .73f);
+        int moonY = little ? 22 : Math.max(22, mGround - 142);
+        int radius = little ? 10 : 17;
         for (int y = moonY - radius - 16; y <= moonY + radius + 16; y++) {
             for (int x = moonX - radius - 16; x <= moonX + radius + 16; x++) {
                 if (x < 0 || x >= mWidth || y < 0 || y >= mHeight) continue;
@@ -130,7 +134,8 @@ final class PixelWorld {
                 }
             }
         }
-        int[][] craters = {{-7, -5, 4}, {5, 3, 5}, {-2, 10, 2}, {8, -8, 2}, {-10, 6, 2}};
+        int[][] craters = little ? new int[][]{{-4, -3, 2}, {3, 2, 3}, {-1, 6, 1}}
+            : new int[][]{{-7, -5, 4}, {5, 3, 5}, {-2, 10, 2}, {8, -8, 2}, {-10, 6, 2}};
         for (int[] crater : craters)
             for (int y = -crater[2]; y <= crater[2]; y++)
                 for (int x = -crater[2]; x <= crater[2]; x++) {
