@@ -2,9 +2,9 @@
 
 An Android terminal that feels like a game, built on [Termux](https://github.com/termux/termux-app).
 
-| Quest | Level up | Mirror menu at opening |
-|:---:|:---:|:---:|
-| ![Quest style](docs/quest.png) | ![Experience points after installing a package](docs/quest-xp.png) | ![termux-change-repo](docs/mirror-menu.png) |
+| Quest | Pixel | Level and XP | Mirror menu at opening |
+|:---:|:---:|:---:|:---:|
+| ![Quest style](docs/quest.png) | ![Pixel style](docs/pixel.png) | ![Level and experience points](docs/quest-xp.png) | ![termux-change-repo](docs/mirror-menu.png) |
 
 | Dusk | Contour | Silk | `fdx visual` |
 |:---:|:---:|:---:|:---:|
@@ -40,7 +40,7 @@ Type `fdx visual` and pick a number, or name the style directly:
 
 ![The pixel world: an adventurer with a lantern walks past mountains and a castle under the moon](docs/pixel.gif)
 
-The world moves a few frames a second while Feenty is on screen and stops when it is not. It keeps still if animations are turned off in Android's settings. The pixel font on the keys is [Silkscreen](https://github.com/googlefonts/silkscreen).
+The world moves a few frames a second while Feenty is on screen and stops when it is not. When the keyboard opens, the path moves up with it. It keeps still if animations are turned off in Android's settings. The pixel font on the keys is [Silkscreen](https://github.com/googlefonts/silkscreen).
 
 ## Level and XP
 
