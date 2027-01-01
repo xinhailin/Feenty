@@ -6,6 +6,23 @@ mkdir -p "$OUT/addons"
 : > "$OUT/summary.txt"
 failed=0
 
+# A stuck emulator or app ends the run at once, with the device state saved, not at the job's time limit
+ADB=$(command -v adb)
+adb() {
+	timeout -k 10 "${ADB_LIMIT:-180}" "$ADB" "$@"
+	local code=$?
+	if [ "$code" = 124 ] || [ "$code" = 137 ]; then
+		echo "FAIL  no answer from: adb $*" | tee -a "$OUT/summary.txt" >&2
+		diagnose
+		kill -TERM $$
+	fi
+	return "$code"
+}
+diagnose() {
+	timeout 60 "$ADB" logcat -d -t 3000 > "$OUT/logcat.txt" 2>&1
+	timeout 60 "$ADB" shell dumpsys activity activities > "$OUT/activities.txt" 2>&1
+	timeout 60 "$ADB" exec-out screencap -p > "$OUT/stuck.png" 2>/dev/null
+}
 result() { # result <name> <exit code>
 	local word=PASS
 	[ "$2" -eq 0 ] || { word=FAIL; failed=1; }

@@ -54,7 +54,8 @@ jobs:
         run: |
           cd device-test-out
           git init -q -b device-test-results
-          git add -- *.png summary.txt result.log
+          shopt -s nullglob
+          git add -- *.png *.txt *.log
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -qm "Device test run ${{ github.run_number }} of ${{ github.sha }}"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" device-test-results
