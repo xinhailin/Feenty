@@ -14,7 +14,9 @@ An Android terminal that feels like a game, built on [Termux](https://github.com
 
 ## What is different from Termux
 
-- The Quest look: a moonlit kingdom, gold framed keys with an arrow pad, levels and experience points.
+- The Quest look: a moonlit kingdom with gold framed keys and an arrow pad.
+- The Pixel look: a live pixel world with an adventurer on the road, and square pixel keys.
+- Levels and experience points for logging in and for installing or removing packages.
 - Three more styles, each with its own artwork, colors and extra keys. JetBrains Mono, a new drawer and icon.
 - `termux-change-repo` opens by itself every time you open the app.
 - `pkg` works as in Termux. `fdx` is another name for the same command.
@@ -30,17 +32,25 @@ Type `fdx visual` and pick a number, or name the style directly:
 | `fdx visual dusk` | Sunset over mountain ridges |
 | `fdx visual contour` | Fine map lines |
 | `fdx visual silk` | Flowing ribbons of light |
+| `fdx visual pixel` | Live pixel world with levels and XP |
 
 `fdx vsal` works too. The choice is kept after closing the app. The artwork fades while there is text over it, and comes back after `clear`.
+
+## Pixel
+
+![The pixel world: an adventurer with a lantern walks past mountains and a castle under the moon](docs/pixel.gif)
+
+The world moves a few frames a second while Feenty is on screen and stops when it is not. It keeps still if animations are turned off in Android's settings. The pixel font on the keys is [Silkscreen](https://github.com/googlefonts/silkscreen).
 
 ## Level and XP
 
 | What you do | XP |
 |---|---|
-| Run a command that succeeds | 10 |
-| Install a package with `pkg`, `fdx` or `apt` | 50 |
+| Log in: each new session, also when you open the app again after `exit` | 2 |
+| Install a package | 1 |
+| Uninstall a package | 1 |
 
-Going from level 1 to 2 takes 50 XP, from 2 to 3 takes 100, and so on. `fdx xp` shows where you are. The level and the messages show in the Quest style; points also add up in the other styles.
+Going from level 1 to 2 takes 10 XP, from 2 to 3 takes 20, and so on. Packages are counted from apt's history, so `pkg`, `fdx` and `apt` all count; the dependencies that come along and failed installs do not. `fdx xp` shows where you are. The level and the messages show in the Quest and Pixel styles; points also add up in the others.
 
 ## At every opening
 
@@ -87,5 +97,5 @@ The emulator test installs all of these next to Feenty, and also exercises Termu
 ## Licence
 
 GPL-3.0, like Termux. See [LICENSE](LICENSE) and [LICENSE.md](LICENSE.md) for the exceptions that apply to parts of the code.
-JetBrains Mono is included under the [SIL Open Font License](app/src/main/assets/feenty/JetBrainsMono-OFL.txt).
+JetBrains Mono and Silkscreen are included under the SIL Open Font License ([JetBrains Mono](app/src/main/assets/feenty/JetBrainsMono-OFL.txt), [Silkscreen](app/src/main/assets/feenty/Silkscreen-OFL.txt)).
 Based on termux-app commit `e61a5be`. Feenty is not affiliated with or endorsed by the Termux project.

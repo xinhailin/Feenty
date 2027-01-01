@@ -44,4 +44,4 @@ jobs:
           gh release create "build-${{ github.run_number }}" app/build/outputs/apk/debug/*.apk \
             --target "${{ github.sha }}" \
             --title "Feenty build ${{ github.run_number }}" \
-            --notes "Most phones need the arm64-v8a APK; use universal if unsure. Installs over earlier Feenty builds and over Termux from GitHub, keeping files. Termux from F-Droid or Google Play must be backed up and uninstalled first. Termux add-ons from GitHub work with Feenty. New Quest style with levels and XP (fdx xp), and termux-change-repo at every opening (turn it off with fdx start off). Dusk, Contour and Silk are still there: fdx visual."
+            --notes "Most phones need the arm64-v8a APK; use universal if unsure. Installs over earlier Feenty builds and over Termux from GitHub, keeping files. Termux from F-Droid or Google Play must be backed up and uninstalled first. Termux add-ons from GitHub work with Feenty. New Pixel style with a live pixel world (fdx visual pixel). XP now comes from logging in (+2) and from installing or uninstalling packages (+1 each); see fdx xp."
