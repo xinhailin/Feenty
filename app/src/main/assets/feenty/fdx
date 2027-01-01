@@ -30,7 +30,7 @@ Commands:
   ${C_CMD}list-installed${C_OFF}        List installed packages
   ${C_CMD}clean${C_OFF}                 Empty the download cache
   ${C_CMD}autoclean${C_OFF}             Remove outdated cached downloads
-  ${C_CMD}visual [name]${C_OFF}         Change the look: quest, dusk, contour or silk
+  ${C_CMD}visual [name]${C_OFF}         Change the look: quest, dusk, contour, silk or pixel
   ${C_CMD}start [off|on|command]${C_OFF} What runs when Feenty opens
   ${C_CMD}xp${C_OFF}                    Your level and experience points
 
@@ -46,6 +46,7 @@ style_color() {
 		dusk) printf '\e[38;2;242;180;140m' ;;
 		contour) printf '\e[38;2;219;192;140m' ;;
 		silk) printf '\e[38;2;143;224;210m' ;;
+		pixel) printf '\e[38;2;255;209;102m' ;;
 		*) printf '\e[38;2;240;202;116m' ;;
 	esac
 }
@@ -64,11 +65,12 @@ visual() {
   2  $(style_color dusk)Dusk${C_OFF}      sunset over the mountains
   3  $(style_color contour)Contour${C_OFF}   fine map lines
   4  $(style_color silk)Silk${C_OFF}      flowing light
+  5  $(style_color pixel)Pixel${C_OFF}     live pixel world, levels
 
   Current: ${current^}
 
 MENU
-		read -r -p "  Choose 1-4, or press Enter to keep it: " choice || choice=""
+		read -r -p "  Choose 1-5, or press Enter to keep it: " choice || choice=""
 		[ -n "$choice" ] || return 0
 	fi
 
@@ -77,8 +79,9 @@ MENU
 		2|dusk|senja) name=dusk ;;
 		3|contour|kontur) name=contour ;;
 		4|silk|sutra) name=silk ;;
+		5|pixel|piksel|live) name=pixel ;;
 		*)
-			echo "${C_ERR}[fdx] Error:${C_OFF} unknown style '$choice'. Use quest, dusk, contour or silk." >&2
+			echo "${C_ERR}[fdx] Error:${C_OFF} unknown style '$choice'. Use quest, dusk, contour, silk or pixel." >&2
 			return 1
 			;;
 	esac
@@ -123,7 +126,7 @@ start_command() {
 	esac
 }
 
-# Level and experience points of the Quest look.
+# Level and experience points.
 show_xp() {
 	. "${PREFIX:-/data/data/com.termux/files/usr}/etc/feenty/xp.sh"
 	__feenty_load_xp
@@ -132,8 +135,8 @@ show_xp() {
 	printf '  '
 	__feenty_xp_bar "$(style_color quest)" "" "$C_OFF"
 	echo
-	echo "  +10 XP  a new command that succeeds"
-	echo "  +50 XP  installing packages"
+	echo "  +2 XP  each login (a new session)"
+	echo "  +1 XP  each package installed or removed"
 	echo
 }
 

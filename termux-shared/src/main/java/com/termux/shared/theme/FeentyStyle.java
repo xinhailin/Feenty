@@ -44,7 +44,14 @@ public enum FeentyStyle {
         0xFF121830, 0xFF131733, 0xFF0D1022,
         0xFF1B2040, 0xFF242A52, 0xFF39427A, 0xFF1F3B4A, 0xFF272D55,
         0xFF939AC0, 0xFF8FE0D2,
-        "#e9ebf7", "#262d55", "#9bb6ff", "#bccdff", "#e3c48a", "#f2d8a6");
+        "#e9ebf7", "#262d55", "#9bb6ff", "#bccdff", "#e3c48a", "#f2d8a6"),
+
+    /** A live pixel art world behind the terminal, with square pixel keys. A game look too. */
+    PIXEL("pixel",
+        0xFF14142E, 0xFF191935, 0xFF0D0D20,
+        0xFF343A6E, 0xFF4B3A78, 0xFF232754, 0xFFFFD166, 0xFF30345F,
+        0xFFA4A6C8, 0xFFFFD166,
+        "#f4f1ff", "#262a52", "#5b7ad9", "#b9c8ff", "#f0c45c", "#ffdd88");
 
     public static final int TEXT = 0xFFE4E7F0;
     public static final int KEY_TEXT = 0xFFC6CAD8;

@@ -6,6 +6,7 @@ case $style in
 	dusk)    rgb='242;180;140' ;;
 	contour) rgb='219;192;140' ;;
 	silk)    rgb='143;224;210' ;;
+	pixel)   rgb='255;209;102' ;;
 	*)       style=quest rgb='240;202;116' ;;
 esac
 # A is the accent as text color, S fills a whole cell with it
@@ -14,7 +15,8 @@ A=$'\e[38;2;'"${rgb}m" S=$'\e[48;2;'"${rgb}m"
 B=$'\e[1;97m'; D=$'\e[90m'; O=$'\e[0m'
 
 xp=/data/data/com.termux/files/usr/etc/feenty/xp.sh
-if [ "$style" = quest ] && [ -r "$xp" ]; then
+# The game looks, Quest and Pixel, show the level
+if { [ "$style" = quest ] || [ "$style" = pixel ]; } && [ -r "$xp" ]; then
 	. "$xp"
 	__feenty_load_xp
 	printf '%s\n' "" "  ${A}◆ ${B}Feenty${O}  ${D}adventurer${O}  ${A}Lv ${__feenty_level}${O}"

@@ -25,6 +25,19 @@ type_line() {
 	adb shell input keyevent 66
 }
 xp() { in_app cat files/home/.termux/feenty-xp 2>/dev/null | tr -dc 0-9; }
+gone() { # gone <path relative to app data> <seconds>
+	for ((i = 0; i < $2; i += 5)); do
+		in_app ls "$1" >/dev/null 2>&1 || return 0
+		sleep 5
+	done
+	return 1
+}
+xp_is() { # xp_is <number> <what is being checked>
+	local got
+	got=$(xp)
+	echo "xp is $got, expected $1"
+	[ "$got" = "$1" ]; result "$2" $?
+}
 launch() { adb shell am start -W -n com.termux/.app.TermuxActivity >/dev/null; }
 tap_node() { # tap_node <attribute="value">
 	adb shell uiautomator dump /sdcard/ui.xml >/dev/null && adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null
@@ -66,26 +79,42 @@ launch
 wait_for_file files/usr/bin/fdx 180; result "bootstrap installed" $?
 sleep 8
 shot 1-welcome
+xp_is 2 "xp: logging in earns 2"
 
 type_line "pkg install -y tree"
 wait_for_file files/usr/bin/tree 420; result "typing pkg works" $?
 sleep 8
 shot 2-pkg
-[ "$(xp)" -ge 50 ] 2>/dev/null; result "xp: installing a package earns it" $?
+xp_is 3 "xp: installing a package earns 1"
 type_line "clear"
 type_line "fdx install -y jq"
 wait_for_file files/usr/bin/jq 300; result "typing fdx works" $?
 sleep 8
 shot 3-fdx
-before=$(xp)
-type_line "false"
-sleep 2
-adb shell input keyevent 66
-sleep 2
-[ "$(xp)" = "$before" ]; result "xp: none for a failed command or an empty line" $?
+xp_is 4 "xp: dependencies that come along do not count"
+type_line "clear"
 type_line "date"
 sleep 3
-[ "$(xp)" -eq $((before + 10)) ] 2>/dev/null; result "xp: a command that works earns 10" $?
+xp_is 4 "xp: ordinary commands earn nothing"
+type_line "pkg uninstall -y jq"
+gone files/usr/bin/jq 200; result "typing pkg uninstall works" $?
+sleep 8
+xp_is 5 "xp: uninstalling a package earns 1"
+type_line "pkg install -y tree"
+sleep 40
+xp_is 5 "xp: an install that changes nothing earns nothing"
+shot 3b-xp
+type_line "clear"
+type_line "bash -l"
+sleep 4
+type_line "exit"
+sleep 3
+xp_is 5 "xp: a shell inside the session is not a login"
+adb shell am force-stop com.termux
+launch
+sleep 8
+xp_is 7 "xp: a new session earns 2"
+shot 3c-login
 
 # Add-on apps are opened once, as a user would, then the Termux side is exercised
 adb shell monkey -p com.termux.api -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
@@ -178,9 +207,55 @@ type_line "fdx visual dusk"
 sleep 8
 style_is dusk; result "fdx visual dusk switches" $?
 welcome; shot 14-dusk
+# The Pixel style: a live world that only moves while it can be seen
+# (the emulator runs with animations off, which keeps the world still)
+adb shell settings put global animator_duration_scale 1
+type_line "fdx visual 5"
+sleep 8
+style_is pixel; result "fdx visual 5 switches to Pixel" $?
+frames() { # frames drawn in three seconds
+	adb shell dumpsys gfxinfo com.termux reset >/dev/null
+	sleep 3
+	adb shell dumpsys gfxinfo com.termux | sed -n 's/.*Total frames rendered: \([0-9]*\).*/\1/p' | head -1
+}
+restart
+welcome
+shot 21-pixel
+shot 22-pixel-later
+n=$(frames); echo "frames on screen: $n"; [ "$n" -ge 15 ]; result "pixel: the world moves" $?
+adb shell input keyevent 3
+sleep 3
+n=$(frames); echo "frames in the background: $n"; [ "$n" -le 3 ]; result "pixel: it stops when the app is not on screen" $?
+launch
+sleep 3
+n=$(frames); echo "frames after returning: $n"; [ "$n" -ge 15 ]; result "pixel: it moves again on return" $?
+tap_node 'text="ctrl"'
+shot 23-pixel-ctrl-locked
+tap_node 'text="ctrl"'
+type_line "clear"
+type_line "fdx xp"
+shot 24-pixel-xp
+type_line "ls /data/data/com.termux/files/usr/bin"
+shot 25-pixel-full-of-text
+welcome
+adb shell settings put secure show_ime_with_hard_keyboard 1
+adb shell input tap 540 900
+shot 26-pixel-keyboard
+adb shell settings put secure show_ime_with_hard_keyboard 0
+restart
+adb shell settings put system accelerometer_rotation 0
+adb shell settings put system user_rotation 1
+sleep 5
+shot 27-pixel-landscape
+adb shell settings put system user_rotation 0
+sleep 3
+adb shell settings put global animator_duration_scale 0
+restart
+n=$(frames); echo "frames with animations off: $n"; [ "$n" -le 3 ]; result "pixel: still when animations are turned off" $?
 type_line "fdx visual 1"
 sleep 8
 style_is quest; result "fdx visual 1 switches back to Quest" $?
+n=$(frames); echo "frames in Quest: $n"; [ "$n" -le 3 ]; result "quest: nothing redraws while idle" $?
 welcome; shot 14b-quest
 type_line "clear"
 type_line "fdx xp"
@@ -271,24 +346,25 @@ in_app grep -q keep-me files/home/marker; result "files kept" $?
 sleep 5
 shot 9-upgraded
 
-# Updating from the previous Feenty release brings the new welcome message and the Quest look
+# Updating from the previous Feenty release brings the new welcome message, and keeps the style and XP
 adb uninstall com.termux >/dev/null 2>&1
-curl -fsSL -o "$OUT/addons/previous.apk" https://github.com/xinhailin/Feenty/releases/download/build-3/feenty_build-3_x86_64.apk
+curl -fsSL -o "$OUT/addons/previous.apk" https://github.com/xinhailin/Feenty/releases/download/build-4/feenty_build-4_x86_64.apk
 adb install "$OUT/addons/previous.apk" && launch && wait_for_file files/usr/bin/fdx 240
 result "previous Feenty set up" $?
-sleep 5
+sleep 8
+# Installed before the update, so it must not count afterwards
+type_line "pkg install -y tree"
+wait_for_file files/usr/bin/tree 420; result "previous Feenty installs a package" $?
+sleep 8
 in_app sh -c "'echo silk > files/home/.termux/feenty-style'"
+in_app sh -c "'echo 100 > files/home/.termux/feenty-xp'"
 adb install -r "$APK"; result "update over previous Feenty" $?
 launch
 sleep 8
-in_app grep -q 'fdx xp' files/home/.termux/motd.sh; result "welcome message updated" $?
-! in_app ls files/home/.termux/feenty-style >/dev/null 2>&1; result "update switches to the Quest look" $?
+in_app grep -q pixel files/home/.termux/motd.sh; result "welcome message updated" $?
+style_is silk; result "the chosen style is kept" $?
+xp_is 102 "xp: kept through the update, earlier installs not counted"
 shot 17-updated
-in_app sh -c "'echo silk > files/home/.termux/feenty-style'"
-adb shell am force-stop com.termux
-launch
-sleep 8
-style_is silk; result "a style chosen afterwards is kept" $?
 
 rm -rf "$OUT/addons" "$OUT/ui.xml"
 echo "----- summary"; cat "$OUT/summary.txt"

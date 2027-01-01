@@ -14,6 +14,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -22,7 +23,8 @@ import com.termux.shared.theme.FeentyStyle;
 
 /**
  * The artwork behind the terminal, one scene per style. It is drawn in code so that it is sharp on
- * any screen, once per size into a bitmap.
+ * any screen, once per size into a bitmap. The Pixel style is the exception: its {@link PixelWorld}
+ * moves, a new frame a few times a second for as long as it is on screen.
  *
  * Scenes are laid out on a canvas 540 units wide. Positions that matter are measured up from the
  * bottom of the terminal area, just above the extra keys. The tallest height seen is used, so the
@@ -30,19 +32,43 @@ import com.termux.shared.theme.FeentyStyle;
  *
  * The artwork is dimmed while there is text on top of it, see {@link #setDim}.
  */
-public final class FeentyBackdrop extends Drawable {
+public final class FeentyBackdrop extends Drawable implements Runnable {
+
+    /** Roughly how many art pixels of the pixel world fit across a phone held upright. */
+    private static final int PIXELS_ACROSS = 155;
+    private static final long FRAME_MILLIS = 1000 / PixelWorld.FRAMES_PER_SECOND;
 
     private final FeentyStyle mStyle;
     private Bitmap mBitmap;
     private int mWidth, mHeight;
     private float mDim;
 
+    private PixelWorld mWorld;
+    private int[] mPixels;
+    /** Screen pixels along one side of an art pixel. */
+    private int mPixelSize;
+    private final Paint mSharp = new Paint();
+    private long mFrame = 2 * PixelWorld.FRAMES_PER_SECOND, mNextFrame;
+    private boolean mMoving = true;
+
     public FeentyBackdrop(FeentyStyle style) {
         mStyle = style;
+        // Scaled up with hard edges
+        mSharp.setFilterBitmap(false);
     }
 
     public FeentyStyle getStyle() {
         return mStyle;
+    }
+
+    /**
+     * Whether the pixel world may move. Call again each time the window comes back into view, which
+     * also gets the frames going again.
+     */
+    public void setMoving(boolean moving) {
+        mMoving = moving;
+        if (!moving) unscheduleSelf(this);
+        invalidateSelf();
     }
 
     /** How far to fade the artwork into the background color, from 0 (not at all) to 1. */
@@ -68,10 +94,58 @@ public final class FeentyBackdrop extends Drawable {
     @Override
     public void draw(@NonNull Canvas canvas) {
         if (mWidth <= 0 || mHeight <= 0) return;
-        if (mBitmap == null) mBitmap = render(mWidth, mHeight);
-        canvas.drawBitmap(mBitmap, getBounds().left, getBounds().top, null);
+        if (mStyle == FeentyStyle.PIXEL) {
+            drawPixelWorld(canvas);
+        } else {
+            if (mBitmap == null) mBitmap = render(mWidth, mHeight);
+            canvas.drawBitmap(mBitmap, getBounds().left, getBounds().top, null);
+        }
         if (mDim > 0)
             canvas.drawColor((Math.round(mDim * 255) << 24) | (mStyle.background & 0x00FFFFFF));
+    }
+
+    private void drawPixelWorld(Canvas canvas) {
+        if (mBitmap == null) createPixelWorld();
+
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        canvas.scale(mPixelSize, mPixelSize);
+        canvas.drawBitmap(mBitmap, 0, 0, mSharp);
+        canvas.restore();
+
+        // Each drawn frame asks for the next, so the world stands still while nobody can see it
+        if (!mMoving) return;
+        long now = SystemClock.uptimeMillis();
+        if (mNextFrame <= now) mNextFrame = now + FRAME_MILLIS;
+        unscheduleSelf(this);
+        scheduleSelf(this, mNextFrame);
+    }
+
+    private void createPixelWorld() {
+        // Room taken by the extra keys and navigation bar
+        float bottomPx = mHeight - 112 * Resources.getSystem().getDisplayMetrics().density;
+        mPixelSize = Math.max(2, Math.round(Math.min(mWidth, bottomPx * .8f) / PIXELS_ACROSS));
+        int width = (mWidth + mPixelSize - 1) / mPixelSize;
+        int height = (mHeight + mPixelSize - 1) / mPixelSize;
+        mWorld = new PixelWorld(width, height, Math.round(bottomPx / mPixelSize) - 20);
+        mPixels = new int[width * height];
+        mBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        renderFrame();
+    }
+
+    private void renderFrame() {
+        mWorld.draw(mPixels, mFrame);
+        int width = mBitmap.getWidth();
+        mBitmap.setPixels(mPixels, 0, width, 0, 0, width, mBitmap.getHeight());
+    }
+
+    /** The next frame of the pixel world. */
+    @Override
+    public void run() {
+        if (!mMoving || mBitmap == null) return;
+        mFrame++;
+        renderFrame();
+        invalidateSelf();
     }
 
     private Bitmap render(int width, int height) {

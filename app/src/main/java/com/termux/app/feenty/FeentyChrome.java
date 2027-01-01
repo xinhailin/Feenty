@@ -15,6 +15,7 @@ import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
+import android.provider.Settings;
 import android.view.View;
 import android.view.Window;
 import android.widget.ImageButton;
@@ -39,8 +40,13 @@ public final class FeentyChrome {
 
         Window window = activity.getWindow();
         Drawable background = window.getDecorView().getBackground();
-        if (!(background instanceof FeentyBackdrop) || ((FeentyBackdrop) background).getStyle() != style)
-            window.getDecorView().setBackground(new FeentyBackdrop(style));
+        if (!(background instanceof FeentyBackdrop) || ((FeentyBackdrop) background).getStyle() != style) {
+            background = new FeentyBackdrop(style);
+            window.getDecorView().setBackground(background);
+        }
+        // The pixel world keeps still when animations are turned off for the whole device
+        ((FeentyBackdrop) background).setMoving(Settings.Global.getFloat(activity.getContentResolver(),
+            Settings.Global.ANIMATOR_DURATION_SCALE, 1) != 0);
         // The sky of the artwork continues behind the status bar
         window.setStatusBarColor(Color.TRANSPARENT);
         window.setNavigationBarColor(style.tray);
